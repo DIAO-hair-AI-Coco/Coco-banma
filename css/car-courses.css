@@ -1,0 +1,384 @@
+/* ============================================================
+   汽车专业英语 6 门课程的版式升级
+   - 页面接近全幅（两侧只留小边距），用多栏/侧栏填充横向空间
+   - 文字层级：章节题头 · 卡片标题 · 英文正文 · 中文译文 · 表格/注释
+   - 仅作用于 #courseView.car-course，不影响 AI 课程、首页与游戏
+   参考：ui-ux-pro-max-skill（层级、65–75 字符行宽、1.5–1.75 行高、响应式）
+   ============================================================ */
+.car-course{
+  --car-page-pad:clamp(18px,2.4vw,40px);
+  --car-gap:clamp(18px,1.8vw,26px);
+  --car-serif:"Source Han Serif SC Heavy","Source Han Serif SC","Noto Serif SC","Songti SC","STZhongsong","SimSun",serif;
+  --car-mono:"Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+}
+
+/* ---------- 页面画布：去掉两侧大留白 ---------- */
+.car-course .page-inner{
+  width:100%;
+  max-width:none;
+  margin:0;
+  padding:70px var(--car-page-pad) 122px;
+}
+.car-course #sec-intro .page-inner{padding-top:24px}
+.car-course nav.tabs .inner{
+  max-width:none;
+  padding-left:var(--car-page-pad);
+  padding-right:var(--car-page-pad);
+  gap:4px;
+}
+@media(min-width:901px){
+  /* 给左上固定「课程目录」按钮留出位置，避免压住第一个页签 */
+  .car-course nav.tabs .inner{padding-left:max(var(--car-page-pad),126px)}
+}
+/* 内容已接近全宽，去掉会压住正文的两侧翻页圆钮；底部翻页条仍可用 */
+.car-course .side-arrow{display:none !important}
+
+/* ---------- 章节题头：大号章节数字 + 衬线标题 + 等宽英文副题 ---------- */
+.car-course .sec-head{
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr);
+  align-items:end;
+  gap:20px;
+  margin:0 0 24px;
+  padding:0 0 18px;
+  border-bottom:1px solid rgba(37,99,235,.18);
+}
+.car-course .sec-num{
+  width:auto;
+  height:auto;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:linear-gradient(135deg,var(--primary) 5%,#60a5fa 95%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  -webkit-text-fill-color:transparent;
+  box-shadow:none;
+  font-family:var(--car-serif);
+  font-size:clamp(52px,4.5vw,80px);
+  font-weight:900;
+  line-height:.82;
+  letter-spacing:-.07em;
+}
+.car-course .sec-head h2{
+  margin:0;
+  font-family:var(--car-serif);
+  font-size:clamp(25px,2.6vw,38px);
+  font-weight:900;
+  line-height:1.25;
+  letter-spacing:-.025em;
+  color:var(--ink);
+  text-wrap:balance;
+}
+.car-course .sec-head h2 small{
+  display:block;
+  margin-top:8px;
+  font-family:var(--car-mono);
+  font-size:clamp(10px,.82vw,12px);
+  font-weight:500;
+  line-height:1.7;
+  letter-spacing:.055em;
+  color:var(--muted);
+  text-transform:uppercase;
+}
+
+/* ---------- 卡片与正文 ---------- */
+.car-course .card{
+  padding:clamp(20px,2vw,30px);
+  border-radius:18px;
+}
+.car-course .card h3{
+  gap:10px;
+  margin-bottom:14px;
+  font-family:var(--car-serif);
+  font-size:clamp(18px,1.55vw,22px);
+  font-weight:900;
+  line-height:1.4;
+  color:var(--ink);
+  text-wrap:balance;
+}
+.car-course .card h3 .en{
+  padding:2px 10px;
+  border:0;
+  border-radius:999px;
+  background:var(--primary-l);
+  color:var(--primary-d);
+  font-family:var(--car-mono);
+  font-size:11.5px;
+  font-weight:600;
+  line-height:1.7;
+  letter-spacing:.015em;
+}
+.car-course .card p,
+.car-course .qa-card p,
+.car-course .card li{
+  font-size:15.5px;
+  line-height:1.82;
+}
+.car-course .qa-card{
+  padding:24px 26px;
+  border-radius:18px;
+}
+.car-course .qa-card h4{
+  margin-bottom:10px;
+  font-family:var(--car-serif);
+  font-size:18px;
+  font-weight:900;
+  line-height:1.4;
+}
+.car-course .keyline span{
+  padding:6px 12px;
+  font-size:13px;
+  line-height:1.65;
+}
+.car-course .tip{
+  font-size:14px;
+  line-height:1.8;
+}
+.car-course .stage-note{font-size:13px;line-height:1.8}
+
+/* ---------- 课文阅读：英语原文 / 中文译文 双栏对照 ---------- */
+.car-course :is(#sec-reading,#sec2-text,#sec3-text,#sec4-text,#sec5-text,#sec6-text) .reading,
+.car-course #sec6-text .card{
+  display:grid;
+  grid-template-columns:minmax(0,1.16fr) minmax(0,.84fr);
+  column-gap:clamp(22px,2.4vw,38px);
+  align-items:start;
+}
+.car-course :is(#sec-reading,#sec2-text,#sec3-text,#sec4-text,#sec5-text,#sec6-text) .reading > *,
+.car-course #sec6-text .card > *{grid-column:1/-1}
+.car-course :is(#sec-reading,#sec2-text,#sec3-text,#sec4-text,#sec5-text,#sec6-text) .reading > .en-text,
+.car-course #sec6-text .card > .en-p{
+  grid-column:1;
+  margin-top:0;
+  font-family:Georgia,"Times New Roman","Noto Serif",serif;
+  font-size:clamp(16.5px,1.25vw,18px);
+  font-weight:400;
+  line-height:1.86;
+  letter-spacing:.003em;
+}
+.car-course :is(#sec-reading,#sec2-text,#sec3-text,#sec4-text,#sec5-text,#sec6-text) .reading > .zh-text,
+.car-course #sec6-text .card > .zh-p{
+  grid-column:2;
+  margin-top:0;
+  align-self:start;
+  font-size:15.2px;
+  line-height:1.85;
+}
+.car-course :is(#sec-reading,#sec2-text,#sec3-text,#sec4-text,#sec5-text,#sec6-text) .reading > .zh-text{
+  padding:14px 16px;
+  border-radius:12px;
+}
+.car-course #sec6-text .card > .zh-p{
+  padding:2px 0 2px 16px;
+  border-left:2px solid var(--line);
+  color:var(--muted);
+  background:transparent;
+}
+.car-course .reading > .en-text .hl{background:linear-gradient(180deg,transparent 60%,rgba(251,191,36,.5) 60%)}
+.car-course .reading .en-text,
+.car-course #sec6-text .en-p{text-wrap:pretty}
+[data-theme="dark"] .car-course :is(#sec-reading,#sec2-text,#sec3-text,#sec4-text,#sec5-text,#sec6-text) .reading > .en-text .hl{
+  background:linear-gradient(180deg,transparent 60%,rgba(251,191,36,.26) 60%);
+  color:inherit;
+}
+
+/* ---------- 单词短语：宽表格 + 侧栏提示 ---------- */
+.car-course #sec-vocab .vocab-layout{grid-template-columns:minmax(0,1fr)}
+.car-course #sec-vocab .vocab-main{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(280px,340px);
+  gap:16px clamp(20px,2vw,32px);
+  align-items:start;
+}
+.car-course #sec-vocab .vocab-main > .center{grid-column:1;text-align:left}
+.car-course #sec-vocab .vocab-main > #vocabMode{grid-column:1;min-width:0}
+.car-course #sec-vocab .vocab-main > .tip{
+  grid-column:2;
+  grid-row:1 / span 2;
+  margin-top:0;
+  position:sticky;
+  top:82px;
+}
+.car-course :is(#sec2-vocab,#sec3-vocab,#sec4-vocab,#sec5-vocab,#sec6-vocab) .page-inner{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(270px,320px);
+  gap:16px clamp(20px,2vw,32px);
+  align-items:start;
+}
+.car-course :is(#sec2-vocab,#sec3-vocab,#sec4-vocab,#sec5-vocab,#sec6-vocab) .sec-head{grid-column:1/-1}
+.car-course :is(#sec2-vocab,#sec3-vocab,#sec4-vocab,#sec5-vocab,#sec6-vocab) .page-inner > div:not(.sec-head):not(.tip){
+  grid-column:1;
+  min-width:0;
+}
+.car-course :is(#sec2-vocab,#sec3-vocab,#sec4-vocab,#sec5-vocab,#sec6-vocab) .page-inner > .tip{
+  grid-column:2;
+  align-self:start;
+  margin-top:0;
+  position:sticky;
+  top:82px;
+}
+
+/* ---------- 表格：更清晰的表头、行距与数字 ---------- */
+.car-course .vocab-table{
+  width:100%;
+  font-size:14.5px;
+  line-height:1.65;
+  border-radius:12px;
+  overflow:hidden;
+}
+.car-course .vocab-table th{
+  padding:12px 16px;
+  font-size:12.5px;
+  letter-spacing:.04em;
+  white-space:nowrap;
+}
+.car-course .vocab-table td{
+  padding:12px 16px;
+  vertical-align:top;
+  word-break:break-word;
+}
+.car-course .vocab-table td:first-child{font-variant-numeric:tabular-nums}
+.car-course .card .vocab-table{font-size:14px}
+
+/* ---------- 零件 / 模型页：主视觉通栏，说明卡双栏 ---------- */
+@media(min-width:1320px){
+  .car-course :is(#sec2-parts,#sec3-parts,#sec4-parts,#sec5-parts,#sec6-parts) .page-inner{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:var(--car-gap);
+    align-items:start;
+  }
+  .car-course :is(#sec2-parts,#sec3-parts,#sec4-parts,#sec5-parts,#sec6-parts) .sec-head{
+    grid-column:1/-1;
+    margin-bottom:4px;
+  }
+  .car-course :is(#sec2-parts,#sec3-parts,#sec4-parts,#sec5-parts,#sec6-parts) .page-inner > .card{
+    grid-column:auto;
+    min-width:0;
+    margin-bottom:0;
+  }
+  .car-course :is(#sec2-parts,#sec3-parts,#sec4-parts,#sec5-parts,#sec6-parts) .page-inner > .card:nth-child(2){
+    grid-column:1/-1;
+  }
+}
+
+/* ---------- 拓展知识：长内容改为双栏卡片流 ---------- */
+@media(min-width:1320px){
+  .car-course :is(#sec-deep,#sec2-deep,#sec3-deep,#sec4-deep,#sec5-deep,#sec6-deep) .page-inner{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:18px var(--car-gap);
+    align-items:start;
+  }
+  .car-course :is(#sec-deep,#sec2-deep,#sec3-deep,#sec4-deep,#sec5-deep,#sec6-deep) .sec-head{
+    grid-column:1/-1;
+    margin-bottom:4px;
+  }
+  .car-course :is(#sec-deep,#sec2-deep,#sec3-deep,#sec4-deep,#sec5-deep,#sec6-deep) .page-inner > .card{
+    grid-column:auto;
+    min-width:0;
+    margin-bottom:0;
+  }
+}
+
+/* ---------- 闯关：去掉窄容器，宽屏选项双列 ---------- */
+.car-course .quiz-shell{
+  width:100%;
+  max-width:none;
+  margin:0;
+}
+.car-course .quiz-shell .q-card{padding:30px 32px}
+@media(min-width:1100px){
+  .car-course .quiz-shell .q-opts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* ---------- 屏幕适配 ---------- */
+@media(max-width:1180px){
+  .car-course .sec-num{font-size:clamp(46px,5.2vw,64px)}
+}
+@media(min-width:1700px){
+  /* 超宽屏：给提示栏更宽的空间，避免单词表一行拉得太长 */
+  .car-course #sec-vocab .vocab-main{
+    grid-template-columns:minmax(0,1fr) clamp(360px,24vw,460px);
+  }
+  .car-course :is(#sec2-vocab,#sec3-vocab,#sec4-vocab,#sec5-vocab,#sec6-vocab) .page-inner{
+    grid-template-columns:minmax(0,1fr) clamp(360px,24vw,460px);
+  }
+}
+@media(max-width:980px){
+  .car-course .page-inner{padding:64px var(--car-page-pad) 112px}
+  .car-course :is(#sec-reading,#sec2-text,#sec3-text,#sec4-text,#sec5-text,#sec6-text) .reading,
+  .car-course #sec6-text .card{grid-template-columns:1fr;column-gap:0}
+  .car-course :is(#sec-reading,#sec2-text,#sec3-text,#sec4-text,#sec5-text,#sec6-text) .reading > .en-text,
+  .car-course #sec6-text .card > .en-p,
+  .car-course :is(#sec-reading,#sec2-text,#sec3-text,#sec4-text,#sec5-text,#sec6-text) .reading > .zh-text,
+  .car-course #sec6-text .card > .zh-p{grid-column:1}
+  .car-course :is(#sec-reading,#sec2-text,#sec3-text,#sec4-text,#sec5-text,#sec6-text) .reading > .zh-text{margin-top:10px}
+  .car-course #sec6-text .card > .zh-p{margin-top:8px}
+  .car-course #sec-vocab .vocab-main{
+    grid-template-columns:1fr;
+  }
+  .car-course #sec-vocab .vocab-main > .tip{
+    grid-column:1;
+    grid-row:auto;
+    position:static;
+    margin-top:12px;
+  }
+  .car-course :is(#sec2-vocab,#sec3-vocab,#sec4-vocab,#sec5-vocab,#sec6-vocab) .page-inner{
+    display:block;
+  }
+  .car-course :is(#sec2-vocab,#sec3-vocab,#sec4-vocab,#sec5-vocab,#sec6-vocab) .page-inner > .tip{
+    position:static;
+    margin-top:12px;
+  }
+  .car-course :is(#sec2-parts,#sec3-parts,#sec4-parts,#sec5-parts,#sec6-parts) .page-inner .card,
+  .car-course :is(#sec-deep,#sec2-deep,#sec3-deep,#sec4-deep,#sec5-deep,#sec6-deep) .page-inner .card{margin-bottom:18px}
+}
+@media(max-width:640px){
+  .car-course .page-inner{padding:58px var(--car-page-pad) 104px}
+  .car-course .sec-head{gap:12px;padding-bottom:14px;margin-bottom:18px}
+  .car-course .sec-num{font-size:42px;line-height:.85}
+  .car-course .sec-head h2{font-size:24px;line-height:1.3}
+  .car-course .sec-head h2 small{font-size:9.5px;line-height:1.65}
+  .car-course .card{padding:18px;border-radius:16px}
+  .car-course .card h3{font-size:18px}
+  .car-course .card h3 .en{font-size:10.5px;padding:2px 8px}
+  .car-course .qa-card{padding:18px}
+  .car-course .card p,
+  .car-course .qa-card p,
+  .car-course .card li{font-size:15px;line-height:1.8}
+  .car-course .vocab-table{font-size:13.5px}
+  .car-course .vocab-table th,
+  .car-course .vocab-table td{padding:9px 10px}
+  .car-course .vocab-table th{font-size:11.5px;white-space:nowrap}
+  .car-course :is(#sec-vocab,#sec2-vocab,#sec3-vocab,#sec4-vocab,#sec5-vocab,#sec6-vocab) .sec-head::after{
+    content:"← 左右滑动表格，查看全部内容 →";
+    grid-column:1/-1;
+    margin-top:2px;
+    font-size:11.5px;
+    font-weight:500;
+    line-height:1.6;
+    letter-spacing:.02em;
+    color:var(--muted);
+  }
+  /* 手机端单词页：保持完整列宽，表格在本区域内横向滚动，避免单词/中文被拆成竖排 */
+  .car-course #sec-vocab #vocabMode,
+  .car-course :is(#sec2-vocab,#sec3-vocab,#sec4-vocab,#sec5-vocab,#sec6-vocab) .page-inner > div:not(.sec-head):not(.tip){
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  .car-course #sec-vocab #vocabMode .vocab-table,
+  .car-course :is(#sec2-vocab,#sec3-vocab,#sec4-vocab,#sec5-vocab,#sec6-vocab) .page-inner > div:not(.sec-head):not(.tip) .vocab-table{
+    min-width:620px;
+    white-space:nowrap;
+    word-break:normal;
+  }
+  .car-course #sec-vocab #vocabMode .vocab-table td,
+  .car-course :is(#sec2-vocab,#sec3-vocab,#sec4-vocab,#sec5-vocab,#sec6-vocab) .page-inner > div:not(.sec-head):not(.tip) .vocab-table td{
+    white-space:nowrap;
+    word-break:normal;
+  }
+  .car-course .quiz-shell .q-card{padding:20px}
+}
