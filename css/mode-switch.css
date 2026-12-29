@@ -1,0 +1,42 @@
+/* ============================================================
+   界面风格切换入口：经典界面（默认） <-> 手册版界面（modern.html）
+   ============================================================ */
+.ui-mode-link{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  text-decoration:none;
+  transition:background-color .2s ease,border-color .2s ease,color .2s ease;
+}
+.classic-ui .home-mode{text-align:center;margin-top:12px}
+.classic-ui .ui-mode-link{
+  padding:6px 16px;
+  border:1px solid rgba(255,255,255,.24);
+  border-radius:999px;
+  background:rgba(255,255,255,.08);
+  color:#dbeafe;
+  font-size:12.5px;
+  font-weight:600;
+  letter-spacing:.5px;
+  box-shadow:0 4px 14px rgba(0,0,0,.12);
+}
+.classic-ui .ui-mode-link:hover{
+  border-color:rgba(251,191,36,.7);
+  background:rgba(255,255,255,.16);
+  color:#fff;
+}
+.classic-ui .ui-mode-link .lico{width:14px;height:14px}
+
+.modern-ui .ui-mode-link{
+  margin-left:auto;
+  color:var(--accent);
+  font-family:var(--font-mono);
+  font-size:10px;
+  letter-spacing:.04em;
+  line-height:1.6;
+  border-bottom:1px solid currentColor;
+}
+.modern-ui .ui-mode-link:hover{color:var(--ink)}
+@media(max-width:600px){
+  .modern-ui .ui-mode-link{margin-left:0}
+}
