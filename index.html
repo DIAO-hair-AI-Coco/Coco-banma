@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0b1b3a">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏎️</text></svg>">
-<meta name="description" content="汽车专业英语 · 发动机基本概念与运行原理 —— 交互式双语动画课程：单词发音、爆炸图、四冲程动画、单词大作战小游戏。">
+<meta name="theme-color" content="#f2eee3">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="description" content="汽车专业英语、生成式AI教程与AI Agent教程 —— 交互式双语课程：单词发音、爆炸图、四冲程动画、单词大作战小游戏。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="汽车专业英语 · 发动机基本概念与运行原理">
-<meta property="og:description" content="交互式双语动画课程 · 单词发音 · 爆炸图 · 四冲程动画 · 单词大作战游戏">
+<meta property="og:title" content="汽车专业英语 · 生成式AI · AI Agent 系列课程">
+<meta property="og:description" content="汽车专业英语 · 生成式AI教程 · AI Agent教程｜交互式双语课程">
 <meta property="og:site_name" content="汽车专业英语 · 授课人：孔梦琳">
 <meta name="twitter:card" content="summary">
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="css/agent.css?v=b2e3e1fd">
 <link rel="stylesheet" href="css/katex.min.css?v=bcc7f601">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>汽车专业英语 · 授课人：孔梦琳 · 发动机基本概念与运行原理 | 交互式双语动画课程</title>
+<title>汽车专业英语 · 生成式AI · AI Agent 系列课程 | 授课人：孔梦琳</title>
 <style>
 /* ============ 基础与变量 ============ */
 :root{
@@ -611,26 +611,43 @@ nav.tabs{background:rgba(255,255,255,.68);backdrop-filter:blur(18px);-webkit-bac
 }
 .course-loading{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(10,17,31,.78);color:#fff;font-size:16px;font-weight:700;z-index:980;backdrop-filter:blur(5px);letter-spacing:1px}
 </style>
+<link rel="stylesheet" href="css/ui-refresh.css?v=3a7b29a8">
+<link rel="stylesheet" href="css/ui-icons.css?v=1a56bf9e">
 </head>
-<body>
+<body data-view="home">
 <div id="progressBar"></div>
 
 <!-- ========== 首页：课程目录 ========== -->
 <div id="homeView" class="view active">
   <div class="home-inner">
-    <div class="home-title">汽车专业英语 <em>系列课程</em></div>
-    <p class="home-sub">Automotive Professional English · 交互式双语动画课程</p>
-    <p class="home-stats">👩‍🏫 授课人：孔梦琳 · 共 <b id="homeCourseNum">6</b> 门课程 · <b id="homeSeriesNum">2</b> 个专辑（持续更新）</p>
-    <div class="home-sec">📚 课程列表 / COURSES</div>
+    <header class="home-hero">
+      <div class="home-copy">
+        <p class="home-kicker"><b>教学资源库</b> / AUTOMOTIVE ENGLISH &amp; AI</p>
+        <h1 class="home-title">汽车专业英语<em>系列课程</em></h1>
+        <p class="home-sub">Automotive Professional English · 交互式双语动画课程</p>
+        <p class="home-lead">把发动机拆开，让原理动起来。汽车英语、生成式 AI 与 AI Agent，都能在一个页面里动手操作。</p>
+        <dl class="home-facts" aria-label="网站概况">
+          <div class="home-fact"><dt>课程</dt><dd><b id="homeCourseNum">23</b>门</dd></div>
+          <div class="home-fact"><dt>专辑</dt><dd><b id="homeSeriesNum">3</b>个</dd></div>
+          <div class="home-fact"><dt>授课</dt><dd>孔梦琳</dd></div>
+          <div class="home-fact"><dt>形式</dt><dd>交互式双语</dd></div>
+        </dl>
+      </div>
+      <figure class="home-schematic" role="img" aria-label="四冲程发动机活塞连杆机构示意图：活塞、连杆、曲轴，以及进气、压缩、做功、排气四个冲程和 0° 至 720° 曲轴转角。当前示意处于进气冲程。"></figure>
+    </header>
+    <div class="home-sec"><span class="hs-no">01</span><span class="hs-title">课程列表</span><span class="hs-en">COURSES</span><span class="hs-rule"></span></div>
     <div id="courseGrid"></div>
-    <div class="home-sec">🎮 互动游戏 / GAMES</div>
-    <div class="course-grid">
+    <div class="home-sec"><span class="hs-no">02</span><span class="hs-title">互动游戏</span><span class="hs-en">GAMES</span><span class="hs-rule"></span></div>
+    <div class="course-grid home-game-grid">
       <button class="course-card game" id="homeGameCard">
-        <div class="ci">🧟</div>
+        <div class="card-top">
+          <span class="ci ico-game"></span>
+          <span class="cnum">GAME</span>
+        </div>
         <div class="ct">单词大作战</div>
         <div class="ce">Word Defense · 塔防式单词记忆游戏</div>
         <div class="cd">英文单词是植物，中文僵尸来袭！选对英文发射子弹消灭僵尸，含三档难度、关卡化词库与连击计分。</div>
-        <span class="cb">▶ 进入游戏</span>
+        <span class="cb">进入游戏</span>
       </button>
     </div>
   </div>
@@ -781,10 +798,16 @@ function bindSpeak(btn,text,lang){
   try{ saved=localStorage.getItem('dse-theme'); }catch(e){}
   const sys=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
   let theme=saved||sys;
+  const iconMoon='<svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg>';
+  const iconSun='<svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>';
   function apply(t){
     theme=t;
     document.documentElement.setAttribute('data-theme', t);
-    if(btn)btn.textContent=t==='dark'?'☀️':'🌙';
+    if(btn){
+      btn.innerHTML=t==='dark'?iconSun:iconMoon;
+      btn.setAttribute('aria-label',t==='dark'?'切换为浅色主题':'切换为深色主题');
+      btn.setAttribute('aria-pressed',t==='dark'?'true':'false');
+    }
     try{ localStorage.setItem('dse-theme', t); }catch(e){}
   }
   apply(theme);
@@ -995,7 +1018,7 @@ const trackEl=()=>$('#track-'+course().id);
 const trackPages=()=>course().pages;
 /* 加载课程（先注入页面 HTML，再加载模块 JS） */
 /* 资源版本号：由部署脚本按文件内容哈希自动注入 window.__VERSIONS，无需手动维护 */
-window.__VERSIONS={"courses/agentm-arch.html":"5a0d0153","courses/agentm-arch.js":"3688b29a","courses/agentm-arch2.html":"5f5c54d1","courses/agentm-arch2.js":"418c1c8e","courses/agentm-core.html":"3351683e","courses/agentm-core.js":"a9071990","courses/agentm-ctx.html":"cc54e826","courses/agentm-ctx.js":"c7d281c5","courses/agentm-intro.html":"2e75e4e8","courses/agentm-intro.js":"233337c7","courses/agentm-llm.html":"fae8f69d","courses/agentm-llm.js":"4c5e279c","courses/agentm-mm.html":"941af532","courses/agentm-mm.js":"654e63e1","courses/agentm-prompt.html":"76f39dc4","courses/agentm-prompt.js":"d939c5d8","courses/agentm-rag.html":"3d60b60a","courses/agentm-rag.js":"bbbe7088","courses/agentm-reason.html":"7aa4bf71","courses/agentm-reason.js":"901d608d","courses/agentm-term.html":"1b27eb5a","courses/agentm-term.js":"13347e19","courses/agentm-token.html":"4311dc6c","courses/agentm-token.js":"a0edf079","courses/agentm-vector.html":"85dc0dcf","courses/agentm-vector.js":"8e319cd1","courses/agentm-work.html":"6d6359dd","courses/agentm-work.js":"0b949eb7","courses/ai2.html":"c544648a","courses/ai2.js":"b1e6ab2f","courses/ai3.html":"bab8c645","courses/ai3.js":"2aa40da8","courses/ai5.html":"503106f2","courses/ai5.js":"0b265d8c","courses/chassis.html":"5c32b947","courses/chassis.js":"f8cc9586","courses/efi.html":"1993c02f","courses/efi.js":"31199c4c","courses/engine.html":"d3fa3d9c","courses/engine.js":"c1e47b20","courses/lube.html":"90eab9f2","courses/lube.js":"a78ccdef","courses/piston.html":"d7b1db35","courses/piston.js":"501b7d97","courses/transmission.html":"a8638207","courses/transmission.js":"3e1b310c","css/agent.css":"b2e3e1fd","css/fonts/KaTeX_AMS-Regular.woff2":"34494743","css/fonts/KaTeX_Caligraphic-Bold.woff2":"5bfa49ca","css/fonts/KaTeX_Caligraphic-Regular.woff2":"9f8077e0","css/fonts/KaTeX_Fraktur-Bold.woff2":"f98f8927","css/fonts/KaTeX_Fraktur-Regular.woff2":"a5764c6e","css/fonts/KaTeX_Main-Bold.woff2":"31050a1b","css/fonts/KaTeX_Main-BoldItalic.woff2":"a4a4905b","css/fonts/KaTeX_Main-Italic.woff2":"c9b2b5ff","css/fonts/KaTeX_Main-Regular.woff2":"c884086c","css/fonts/KaTeX_Math-BoldItalic.woff2":"8fcb9d2d","css/fonts/KaTeX_Math-Italic.woff2":"db4883d0","css/fonts/KaTeX_SansSerif-Bold.woff2":"886e6179","css/fonts/KaTeX_SansSerif-Italic.woff2":"3d5fa3cb","css/fonts/KaTeX_SansSerif-Regular.woff2":"e45d5f4f","css/fonts/KaTeX_Script-Regular.woff2":"63b80959","css/fonts/KaTeX_Size1-Regular.woff2":"57fa5999","css/fonts/KaTeX_Size2-Regular.woff2":"ee187136","css/fonts/KaTeX_Size3-Regular.woff2":"19a7caad","css/fonts/KaTeX_Size4-Regular.woff2":"9bed17fb","css/fonts/KaTeX_Typewriter-Regular.woff2":"7a08883f","css/katex.min.css":"bcc7f601"};
+window.__VERSIONS={"courses/agentm-arch.html":"5a0d0153","courses/agentm-arch.js":"3688b29a","courses/agentm-arch2.html":"5f5c54d1","courses/agentm-arch2.js":"418c1c8e","courses/agentm-core.html":"3351683e","courses/agentm-core.js":"a9071990","courses/agentm-ctx.html":"cc54e826","courses/agentm-ctx.js":"c7d281c5","courses/agentm-intro.html":"2e75e4e8","courses/agentm-intro.js":"233337c7","courses/agentm-llm.html":"fae8f69d","courses/agentm-llm.js":"4c5e279c","courses/agentm-mm.html":"941af532","courses/agentm-mm.js":"654e63e1","courses/agentm-prompt.html":"76f39dc4","courses/agentm-prompt.js":"d939c5d8","courses/agentm-rag.html":"3d60b60a","courses/agentm-rag.js":"bbbe7088","courses/agentm-reason.html":"7aa4bf71","courses/agentm-reason.js":"901d608d","courses/agentm-term.html":"1b27eb5a","courses/agentm-term.js":"13347e19","courses/agentm-token.html":"4311dc6c","courses/agentm-token.js":"a0edf079","courses/agentm-vector.html":"85dc0dcf","courses/agentm-vector.js":"8e319cd1","courses/agentm-work.html":"6d6359dd","courses/agentm-work.js":"0b949eb7","courses/ai2.html":"c544648a","courses/ai2.js":"b1e6ab2f","courses/ai3.html":"bab8c645","courses/ai3.js":"2aa40da8","courses/ai5.html":"503106f2","courses/ai5.js":"0b265d8c","courses/chassis.html":"5c32b947","courses/chassis.js":"f8cc9586","courses/efi.html":"1993c02f","courses/efi.js":"31199c4c","courses/engine.html":"d3fa3d9c","courses/engine.js":"c1e47b20","courses/lube.html":"90eab9f2","courses/lube.js":"a78ccdef","courses/piston.html":"d7b1db35","courses/piston.js":"501b7d97","courses/transmission.html":"a8638207","courses/transmission.js":"3e1b310c","css/agent.css":"b2e3e1fd","css/fonts/KaTeX_AMS-Regular.woff2":"34494743","css/fonts/KaTeX_Caligraphic-Bold.woff2":"5bfa49ca","css/fonts/KaTeX_Caligraphic-Regular.woff2":"9f8077e0","css/fonts/KaTeX_Fraktur-Bold.woff2":"f98f8927","css/fonts/KaTeX_Fraktur-Regular.woff2":"a5764c6e","css/fonts/KaTeX_Main-Bold.woff2":"31050a1b","css/fonts/KaTeX_Main-BoldItalic.woff2":"a4a4905b","css/fonts/KaTeX_Main-Italic.woff2":"c9b2b5ff","css/fonts/KaTeX_Main-Regular.woff2":"c884086c","css/fonts/KaTeX_Math-BoldItalic.woff2":"8fcb9d2d","css/fonts/KaTeX_Math-Italic.woff2":"db4883d0","css/fonts/KaTeX_SansSerif-Bold.woff2":"886e6179","css/fonts/KaTeX_SansSerif-Italic.woff2":"3d5fa3cb","css/fonts/KaTeX_SansSerif-Regular.woff2":"e45d5f4f","css/fonts/KaTeX_Script-Regular.woff2":"63b80959","css/fonts/KaTeX_Size1-Regular.woff2":"57fa5999","css/fonts/KaTeX_Size2-Regular.woff2":"ee187136","css/fonts/KaTeX_Size3-Regular.woff2":"19a7caad","css/fonts/KaTeX_Size4-Regular.woff2":"9bed17fb","css/fonts/KaTeX_Typewriter-Regular.woff2":"7a08883f","css/katex.min.css":"bcc7f601","css/ui-icons.css":"1a56bf9e","css/ui-refresh.css":"3a7b29a8"};
 function fileVer(p){ const v=window.__VERSIONS[p]; return v?('?v='+v):''; }
 function loadCourse(c){
   if(c._ready)return Promise.resolve(c);
@@ -1068,6 +1091,7 @@ function goTo(i,instant){
   }catch(e){}
 }
 function showView(v){
+  document.body.setAttribute('data-view',v);
   ['homeView','courseView','gameView'].forEach(id=>{ const e=$('#'+id); if(e)e.classList.remove('active'); });
   const map={home:'#homeView',course:'#courseView',game:'#gameView'};
   const t=$(map[v]); if(t)t.classList.add('active');
@@ -1094,21 +1118,32 @@ function openHome(){ showView('home'); }
 /* ---------- 首页：按「专辑 / 系列」分组渲染 ----------
    COURSES 条目可带 series 字段；同一 series 的课程归入同一专辑。
    未标 series 的课程归入默认专辑（汽车专业英语）。 */
-const SERIES_META={
-  auto:{ icon:'🚗', name:'汽车专业英语', desc:'按 Chapter 单元逐课学习 · 爆炸图 + 3D 模型 + 双语动画', cls:'' },
-  ai:  { icon:'🤖', name:'生成式AI教程', desc:'从 AI 发展史到提示词实战 · 含 DSH 部署实战截图 · 7 课成体系', cls:'ai' },
-  agent:{ icon:'🕹️', name:'AI Agent 教程', desc:'', cls:'ai' }
+const COURSE_ICON={
+  engine:'piston', piston:'gear', efi:'fuel', lube:'droplet', chassis:'link', trans:'gear',
+  ai2:'spark', ai3:'book', ai5:'terminal',
+  'agentm-intro':'network', 'agentm-core':'layers', 'agentm-term':'book', 'agentm-work':'loop',
+  'agentm-arch':'layers', 'agentm-llm':'chip', 'agentm-mm':'image', 'agentm-prompt':'pen',
+  'agentm-token':'ticket', 'agentm-reason':'route', 'agentm-vector':'grid', 'agentm-rag':'database',
+  'agentm-ctx':'window', 'agentm-arch2':'layers'
 };
-function courseCardEl(c,i,seriesKey){
+function courseIconKey(c){
+  return COURSE_ICON[c.id] || (c.series==='agent'?'book':c.series==='ai'?'spark':'car');
+}
+const SERIES_META={
+  auto:{ icon:'🚗', ico:'car', name:'汽车专业英语', desc:'从发动机到变速器 · 爆炸图、3D 模型与双语动画', cls:'' },
+  ai:  { icon:'🤖', ico:'spark', name:'生成式AI教程', desc:'从认识 AI 到部署 DSH · 含真实截图与可交互演示', cls:'ai' },
+  agent:{ icon:'🕹️', ico:'network', name:'AI Agent 教程', desc:'14 章体系课 · 从概念、组件到架构与提示词工程', cls:'ai' }
+};
+function courseCardEl(c,i,seriesKey,localIdx){
   const b=document.createElement('button');
   b.className='course-card';
-  const meta=seriesKey?SERIES_META[seriesKey]:null;
   const m=/^ai(\d+)$/.exec(c.id||'');
-  const localIdx=m?+m[1]:0;
-  b.innerHTML=(meta&&meta.cls==='ai'&&localIdx?'<div class="cbadge">AI '+localIdx+'</div>':'')
-    +'<div class="cnum">第 '+(i+1)+' 课</div><div class="ci">'+c.icon+'</div>'
+  const seq=m?+m[1]:(localIdx||i+1);
+  const prefix=!seriesKey||seriesKey==='auto'?'AUTO':seriesKey==='ai'?'AI':'AG';
+  b.innerHTML='<div class="card-top"><span class="ci ico-'+courseIconKey(c)+'"></span>'
+    +'<span class="cnum">'+prefix+' '+String(seq).padStart(2,'0')+'</span></div>'
     +'<div class="ct">'+c.name+'</div><div class="ce">'+c.en+'</div>'
-    +'<div class="cd">'+c.desc+'</div><span class="cb">▶ 开始学习</span>';
+    +'<div class="cd">'+c.desc+'</div><span class="cb">开始学习</span>';
   b.addEventListener('click',()=>openCourse(i));
   return b;
 }
@@ -1127,15 +1162,15 @@ function renderHome(){
       const ma=/^ai(\d+)$/.exec(a.c.id||''), mb=/^ai(\d+)$/.exec(b.c.id||'');
       return (ma?+ma[1]:99)-(mb?+mb[1]:99);
     });
-    const meta=SERIES_META[grp.key]||{icon:'📚',name:grp.key,desc:'',cls:''};
+    const meta=SERIES_META[grp.key]||{icon:'📚',ico:'book',name:grp.key,desc:'',cls:''};
     const sec=document.createElement('div');
     sec.className='series-sec'+(meta.cls?' '+meta.cls:'');
-    sec.innerHTML='<div class="series-head"><span class="si">'+meta.icon+'</span>'
+    sec.innerHTML='<div class="series-head"><span class="si ico-'+(meta.ico||'book')+'"></span>'
       +'<div><div class="st">'+meta.name+'</div>'+(meta.desc?'<div class="sd">'+meta.desc+'</div>':'')+'</div>'
       +'<span class="sc">共 '+grp.items.length+' 课</span></div>';
     const grid=document.createElement('div');
     grid.className='course-grid';
-    grp.items.forEach(it=>{ grid.appendChild(courseCardEl(it.c,it.i,grp.key==='auto'?null:grp.key)); });
+    grp.items.forEach((it,k)=>{ grid.appendChild(courseCardEl(it.c,it.i,grp.key,k+1)); });
     sec.appendChild(grid);
     g.appendChild(sec);
   });
