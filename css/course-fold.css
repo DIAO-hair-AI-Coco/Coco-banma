@@ -1,0 +1,72 @@
+/* ============================================================
+   首页专辑折叠：生成式AI教程 / AI Agent 教程
+   经典版（index.html）与手册版（modern.html）共用
+   ============================================================ */
+.series-sec.is-collapsed .course-grid{display:none !important}
+
+.series-toggle{
+  flex:0 0 auto;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:background-color .18s ease,border-color .18s ease,color .18s ease;
+}
+.series-toggle-ico{
+  flex:0 0 auto;
+  width:14px;
+  height:14px;
+  background-color:currentColor;
+  -webkit-mask:url("../img/icons/chevron-down.svg") center/contain no-repeat;
+  mask:url("../img/icons/chevron-down.svg") center/contain no-repeat;
+  transition:transform .22s ease;
+}
+.series-toggle[aria-expanded="true"] .series-toggle-ico{transform:rotate(180deg)}
+.series-sec.foldable .series-head .series-toggle{margin-left:auto}
+.series-sec.foldable .series-head .sc{margin-left:10px}
+.series-toggle:focus-visible{outline:2px solid #fbbf24;outline-offset:2px}
+
+/* 经典版：沿用深蓝玻璃风格 */
+.classic-ui .series-toggle{
+  padding:7px 13px;
+  border:1px solid rgba(255,255,255,.22);
+  border-radius:999px;
+  background:rgba(255,255,255,.06);
+  color:#dbeafe;
+  font-size:12.5px;
+  font-weight:600;
+  line-height:1.2;
+}
+.classic-ui .series-toggle:hover{
+  border-color:rgba(103,232,249,.5);
+  background:rgba(255,255,255,.14);
+  color:#fff;
+}
+
+/* 手册版：沿用暖纸方角风格 */
+.modern-ui .series-toggle{
+  min-height:30px;
+  padding:6px 10px;
+  border:1px solid var(--line-strong);
+  border-radius:2px;
+  background:transparent;
+  color:var(--ink);
+  font-family:var(--font-mono);
+  font-size:10.5px;
+  font-weight:500;
+  line-height:1.4;
+  letter-spacing:.03em;
+}
+.modern-ui .series-toggle:hover{
+  border-color:var(--primary);
+  background:var(--primary-l);
+  color:var(--primary-d);
+}
+
+@media(max-width:600px){
+  .series-toggle{min-width:34px;min-height:34px;padding:6px 9px}
+  .series-toggle-label{display:none}
+  .series-sec.foldable .series-head .sc{margin-left:6px}
+}
