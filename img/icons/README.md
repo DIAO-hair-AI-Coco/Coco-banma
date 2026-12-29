@@ -18,7 +18,7 @@
 ## 文件名
 
 `app-window` `arrow-right` `blocks` `book-open` `book-text` `bot` `brain-circuit` `car-front`
-`chevron-left` `chevron-right` `circle-question-mark` `cog` `cpu` `database` `dices` `disc`
+`chevron-down` `chevron-left` `chevron-right` `circle-question-mark` `cog` `cpu` `database` `dices` `disc`
 `droplets` `fuel` `gamepad-2` `git-commit-horizontal` `graduation-cap` `images` `layers`
 `layout-grid` `library-big` `lightbulb` `mic` `moon` `network` `party-popper` `play`
 `rotate-ccw` `route` `sparkles` `square-pen` `sun` `terminal` `thumbs-up` `ticket`
