@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" width="520" height="420" role="img" aria-labelledby="schTitle schDesc">
+<style>
+  .sch-gridbg{stroke:none}
+  .sch-gridline{fill:none;stroke:#ece8dc;stroke-opacity:.07;stroke-width:1}
+  .sch-line{fill:none;stroke:#ece8dc;stroke-width:1.3;stroke-opacity:.62}
+  .sch-rod{fill:none;stroke:#ece8dc;stroke-width:2.2;stroke-opacity:.72}
+  .sch-faint{fill:none;stroke:#ece8dc;stroke-width:1;stroke-opacity:.22}
+  .sch-fill{fill:none;stroke:#ece8dc;stroke-width:1.3;stroke-opacity:.78}
+  .sch-ink{fill:#ece8dc;stroke:none;opacity:.72}
+  .sch-accent{fill:none;stroke:#ee8a56;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .sch-accent-fill{fill:#ee8a56;stroke:none}
+  .sch-text,.sch-label,.sch-title,.sch-degree,.sch-num{font-family:"Cascadia Mono",Consolas,monospace}
+  .sch-text{font-size:9px;letter-spacing:.08em;fill:#a3aa9f}
+  .sch-title{font-size:10px;font-weight:600;letter-spacing:.08em;fill:#ece8dc}
+  .sch-label{font-size:10px;font-weight:500;letter-spacing:.03em;fill:#ece8dc}
+  .sch-cn{font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;font-size:10.5px;fill:#a3aa9f}
+  .sch-degree{font-size:8px;letter-spacing:.02em;fill:#a3aa9f}
+  .sch-active .sch-label,.sch-active .sch-num{fill:#ee8a56;font-weight:700}
+  .sch-active .sch-cn{fill:#ee8a56}
+</style>
+          <title id="schTitle">四冲程发动机活塞连杆机构示意图</title>
+          <desc id="schDesc">左侧为气缸、活塞、连杆和曲轴，右侧为进气、压缩、做功、排气四个冲程与曲轴转角刻度。当前示意处于进气冲程。</desc>
+          <defs>
+            <pattern id="schGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M20 0H0V20" class="sch-gridline"/>
+            </pattern>
+          </defs>
+          <rect x="1" y="1" width="518" height="418" fill="url(#schGrid)" class="sch-gridbg"/>
+          <path d="M22 26H498V394H22V26Z" class="sch-faint"/>
+          <text x="32" y="48" class="sch-text">FIG. 01</text>
+          <text x="32" y="66" class="sch-title">PISTON–CRANK MECHANISM</text>
+          <text x="488" y="48" text-anchor="end" class="sch-text">FOUR-STROKE CYCLE</text>
+          <text x="488" y="66" text-anchor="end" class="sch-text">SCHEMATIC / NOT TO SCALE</text>
+          <path d="M175 80V376" class="sch-faint" stroke-dasharray="3 6"/>
+
+          <path d="M125 84H225M125 84V306M225 84V306" class="sch-line"/>
+          <path d="M149 84V104" class="sch-line"/>
+          <path d="M140 104H158" class="sch-accent"/>
+          <path d="M201 84V100" class="sch-line"/>
+          <path d="M192 100H210" class="sch-line"/>
+          <rect x="133" y="172" width="84" height="58" rx="1" class="sch-fill"/>
+          <path d="M133 181H217M133 190H217" class="sch-line"/>
+          <circle cx="175" cy="200" r="10" class="sch-fill"/>
+          <circle cx="175" cy="200" r="3.5" class="sch-ink"/>
+          <path d="M175 200 206 289" class="sch-rod"/>
+          <circle cx="175" cy="320" r="44" class="sch-line"/>
+          <circle cx="175" cy="320" r="7" class="sch-ink"/>
+          <path d="M175 320 206 289" class="sch-accent"/>
+          <circle cx="206" cy="289" r="11" class="sch-fill"/>
+          <circle cx="206" cy="289" r="3" class="sch-accent-fill"/>
+
+          <text x="32" y="132" class="sch-text">CYLINDER</text>
+          <path d="M92 128H122" class="sch-faint"/>
+          <text x="32" y="224" class="sch-text">PISTON</text>
+          <path d="M84 220H130" class="sch-faint"/>
+          <text x="32" y="344" class="sch-text">CRANKSHAFT</text>
+          <path d="M100 340H134" class="sch-faint"/>
+
+          <text x="322" y="106" class="sch-text">STROKE</text>
+          <text x="498" y="106" class="sch-text" text-anchor="end">CRANK</text>
+          <path d="M322 116H498" class="sch-faint"/>
+          <g class="sch-active">
+            <rect x="314" y="138" width="2" height="19" class="sch-accent-fill"/>
+            <text x="322" y="154" class="sch-num sch-label">01</text>
+            <text x="350" y="154" class="sch-label">INTAKE</text>
+            <text x="432" y="154" class="sch-cn">进气</text>
+            <circle cx="490" cy="150" r="3" class="sch-accent-fill"/>
+          </g>
+          <path d="M322 166H498" class="sch-faint"/>
+          <text x="322" y="196" class="sch-num sch-text">02</text>
+          <text x="350" y="196" class="sch-label">COMPRESSION</text>
+          <text x="432" y="196" class="sch-cn">压缩</text>
+          <path d="M322 208H498" class="sch-faint"/>
+          <text x="322" y="238" class="sch-num sch-text">03</text>
+          <text x="350" y="238" class="sch-label">POWER</text>
+          <text x="432" y="238" class="sch-cn">做功</text>
+          <path d="M322 250H498" class="sch-faint"/>
+          <text x="322" y="280" class="sch-num sch-text">04</text>
+          <text x="350" y="280" class="sch-label">EXHAUST</text>
+          <text x="432" y="280" class="sch-cn">排气</text>
+          <path d="M322 292H498" class="sch-faint"/>
+
+          <path d="M322 304V312M366 304V312M410 304V312M454 304V312M498 304V312" class="sch-faint"/>
+          <text x="322" y="328" class="sch-degree">0°</text>
+          <text x="366" y="328" class="sch-degree" text-anchor="middle">180°</text>
+          <text x="410" y="328" class="sch-degree" text-anchor="middle">360°</text>
+          <text x="454" y="328" class="sch-degree" text-anchor="middle">540°</text>
+          <text x="498" y="328" class="sch-degree" text-anchor="end">720°</text>
+          <text x="410" y="352" class="sch-text" text-anchor="middle">CRANK ANGLE</text>
+
+          <text x="32" y="384" class="sch-text">SCHEMATIC · NOT TO SCALE</text>
+          <text x="498" y="384" class="sch-text" text-anchor="end">720° CYCLE</text>
+        </svg>
