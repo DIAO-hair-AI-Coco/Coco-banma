@@ -1,0 +1,117 @@
+/* ============================================================
+   下载图标集 · Lucide Icons（ISC License）
+   源：https://github.com/lucide-icons/lucide
+   文件：img/icons/*.svg；许可全文：img/icons/LICENSE-lucide.txt
+   用法：<span class="ico ico-car-front"></span>
+   ============================================================ */
+.lico{
+  display:inline-block;
+  flex:0 0 auto;
+  vertical-align:middle;
+  background-color:currentColor;
+  -webkit-mask:var(--mask) center/contain no-repeat;
+  mask:var(--mask) center/contain no-repeat;
+}
+.ico-app-window{--mask:url("../img/icons/app-window.svg")}
+.ico-arrow-right{--mask:url("../img/icons/arrow-right.svg")}
+.ico-blocks{--mask:url("../img/icons/blocks.svg")}
+.ico-book-open{--mask:url("../img/icons/book-open.svg")}
+.ico-book-text{--mask:url("../img/icons/book-text.svg")}
+.ico-bot{--mask:url("../img/icons/bot.svg")}
+.ico-brain-circuit{--mask:url("../img/icons/brain-circuit.svg")}
+.ico-car-front{--mask:url("../img/icons/car-front.svg")}
+.ico-chevron-left{--mask:url("../img/icons/chevron-left.svg")}
+.ico-chevron-right{--mask:url("../img/icons/chevron-right.svg")}
+.ico-circle-question-mark{--mask:url("../img/icons/circle-question-mark.svg")}
+.ico-cog{--mask:url("../img/icons/cog.svg")}
+.ico-cpu{--mask:url("../img/icons/cpu.svg")}
+.ico-database{--mask:url("../img/icons/database.svg")}
+.ico-dices{--mask:url("../img/icons/dices.svg")}
+.ico-disc{--mask:url("../img/icons/disc.svg")}
+.ico-droplets{--mask:url("../img/icons/droplets.svg")}
+.ico-fuel{--mask:url("../img/icons/fuel.svg")}
+.ico-gamepad-2{--mask:url("../img/icons/gamepad-2.svg")}
+.ico-git-commit-horizontal{--mask:url("../img/icons/git-commit-horizontal.svg")}
+.ico-graduation-cap{--mask:url("../img/icons/graduation-cap.svg")}
+.ico-images{--mask:url("../img/icons/images.svg")}
+.ico-layers{--mask:url("../img/icons/layers.svg")}
+.ico-layout-grid{--mask:url("../img/icons/layout-grid.svg")}
+.ico-library-big{--mask:url("../img/icons/library-big.svg")}
+.ico-lightbulb{--mask:url("../img/icons/lightbulb.svg")}
+.ico-mic{--mask:url("../img/icons/mic.svg")}
+.ico-moon{--mask:url("../img/icons/moon.svg")}
+.ico-network{--mask:url("../img/icons/network.svg")}
+.ico-party-popper{--mask:url("../img/icons/party-popper.svg")}
+.ico-play{--mask:url("../img/icons/play.svg")}
+.ico-rotate-ccw{--mask:url("../img/icons/rotate-ccw.svg")}
+.ico-route{--mask:url("../img/icons/route.svg")}
+.ico-sparkles{--mask:url("../img/icons/sparkles.svg")}
+.ico-square-pen{--mask:url("../img/icons/square-pen.svg")}
+.ico-sun{--mask:url("../img/icons/sun.svg")}
+.ico-terminal{--mask:url("../img/icons/terminal.svg")}
+.ico-thumbs-up{--mask:url("../img/icons/thumbs-up.svg")}
+.ico-ticket{--mask:url("../img/icons/ticket.svg")}
+.ico-trophy{--mask:url("../img/icons/trophy.svg")}
+.ico-workflow{--mask:url("../img/icons/workflow.svg")}
+.ico-wrench{--mask:url("../img/icons/wrench.svg")}
+
+/* ---------- 经典界面：图标尺寸与配色 ---------- */
+.classic-ui .home-stats .lico{
+  width:15px;height:15px;margin-right:5px;vertical-align:-2px;color:#bcd0ef;
+}
+.classic-ui .home-sec .lico{
+  width:16px;height:16px;margin-right:8px;vertical-align:-3px;color:#9db8e6;
+}
+.classic-ui .course-card .ci.lico{
+  display:block;
+  width:34px;height:34px;
+  color:#dbeafe;
+}
+.classic-ui .series-sec.ai .course-card .ci.lico{color:#7dd3fc}
+.classic-ui .course-card.game .ci.lico{color:#fcd34d}
+.classic-ui .series-head .si.lico{
+  width:27px;height:27px;
+  color:#dbeafe;
+}
+.classic-ui .series-sec.ai .series-head .si.lico{color:#67e8f9}
+.classic-ui .course-card .cb{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+}
+.classic-ui .course-card .cb::after{
+  content:"";
+  width:13px;height:13px;
+  flex:0 0 auto;
+  background-color:currentColor;
+  -webkit-mask:url("../img/icons/arrow-right.svg") center/contain no-repeat;
+  mask:url("../img/icons/arrow-right.svg") center/contain no-repeat;
+}
+.classic-ui .theme-btn{color:var(--ink)}
+.classic-ui .theme-btn .lico{width:20px;height:20px}
+.classic-ui .btn .lico{width:16px;height:16px}
+.classic-ui .card h3 .lico{width:20px;height:20px}
+.classic-ui .pick-card .p-label .lico{width:16px;height:16px;margin-right:5px;vertical-align:-2px}
+.classic-ui .q-feedback .lico{width:15px;height:15px;margin-right:4px;vertical-align:-2px}
+.classic-ui .q-result .emo .lico{width:52px;height:52px;color:var(--accent)}
+.classic-ui .win-char .lico{width:90px;height:90px;color:#fbbf24}
+
+/* 课程正文的淡色问号 / 灯泡水印：由 emoji 换成下载图标 */
+.classic-ui .qa-card::before{
+  content:"";
+  position:absolute;
+  right:-14px;top:-16px;
+  width:84px;height:84px;
+  color:var(--primary);
+  background-color:currentColor;
+  opacity:.1;
+  transform:rotate(-12deg);
+  -webkit-mask:url("../img/icons/circle-question-mark.svg") center/contain no-repeat;
+  mask:url("../img/icons/circle-question-mark.svg") center/contain no-repeat;
+}
+.classic-ui .qa-card.ans::before{
+  content:"";
+  color:var(--accent);
+  -webkit-mask:url("../img/icons/lightbulb.svg") center/contain no-repeat;
+  mask:url("../img/icons/lightbulb.svg") center/contain no-repeat;
+}
