@@ -614,6 +614,7 @@ nav.tabs{background:rgba(255,255,255,.68);backdrop-filter:blur(18px);-webkit-bac
 <link rel="stylesheet" href="css/ui-refresh.css?v=3a7b29a8">
 <link rel="stylesheet" href="css/ui-icons.css?v=f2d1f7a7">
 <link rel="stylesheet" href="css/mode-switch.css?v=66c46e33">
+<link rel="stylesheet" href="css/course-fold.css?v=148e28da">
 </head>
 <body data-view="home" class="modern-ui">
 <div id="progressBar"></div>
@@ -1017,7 +1018,7 @@ const trackEl=()=>$('#track-'+course().id);
 const trackPages=()=>course().pages;
 /* 加载课程（先注入页面 HTML，再加载模块 JS） */
 /* 资源版本号：由部署脚本按文件内容哈希自动注入 window.__VERSIONS，无需手动维护 */
-window.__VERSIONS={"courses/agentm-arch.html":"5a0d0153","courses/agentm-arch.js":"3688b29a","courses/agentm-arch2.html":"5f5c54d1","courses/agentm-arch2.js":"418c1c8e","courses/agentm-core.html":"3351683e","courses/agentm-core.js":"a9071990","courses/agentm-ctx.html":"cc54e826","courses/agentm-ctx.js":"c7d281c5","courses/agentm-intro.html":"2e75e4e8","courses/agentm-intro.js":"233337c7","courses/agentm-llm.html":"fae8f69d","courses/agentm-llm.js":"4c5e279c","courses/agentm-mm.html":"941af532","courses/agentm-mm.js":"654e63e1","courses/agentm-prompt.html":"76f39dc4","courses/agentm-prompt.js":"d939c5d8","courses/agentm-rag.html":"3d60b60a","courses/agentm-rag.js":"bbbe7088","courses/agentm-reason.html":"7aa4bf71","courses/agentm-reason.js":"901d608d","courses/agentm-term.html":"1b27eb5a","courses/agentm-term.js":"13347e19","courses/agentm-token.html":"4311dc6c","courses/agentm-token.js":"a0edf079","courses/agentm-vector.html":"85dc0dcf","courses/agentm-vector.js":"8e319cd1","courses/agentm-work.html":"6d6359dd","courses/agentm-work.js":"0b949eb7","courses/ai2.html":"c544648a","courses/ai2.js":"b1e6ab2f","courses/ai3.html":"bab8c645","courses/ai3.js":"2aa40da8","courses/ai5.html":"503106f2","courses/ai5.js":"0b265d8c","courses/chassis.html":"5c32b947","courses/chassis.js":"f8cc9586","courses/efi.html":"1993c02f","courses/efi.js":"31199c4c","courses/engine.html":"d3fa3d9c","courses/engine.js":"c1e47b20","courses/lube.html":"90eab9f2","courses/lube.js":"a78ccdef","courses/piston.html":"d7b1db35","courses/piston.js":"501b7d97","courses/transmission.html":"a8638207","courses/transmission.js":"3e1b310c","css/agent.css":"b2e3e1fd","css/fonts/KaTeX_AMS-Regular.woff2":"34494743","css/fonts/KaTeX_Caligraphic-Bold.woff2":"5bfa49ca","css/fonts/KaTeX_Caligraphic-Regular.woff2":"9f8077e0","css/fonts/KaTeX_Fraktur-Bold.woff2":"f98f8927","css/fonts/KaTeX_Fraktur-Regular.woff2":"a5764c6e","css/fonts/KaTeX_Main-Bold.woff2":"31050a1b","css/fonts/KaTeX_Main-BoldItalic.woff2":"a4a4905b","css/fonts/KaTeX_Main-Italic.woff2":"c9b2b5ff","css/fonts/KaTeX_Main-Regular.woff2":"c884086c","css/fonts/KaTeX_Math-BoldItalic.woff2":"8fcb9d2d","css/fonts/KaTeX_Math-Italic.woff2":"db4883d0","css/fonts/KaTeX_SansSerif-Bold.woff2":"886e6179","css/fonts/KaTeX_SansSerif-Italic.woff2":"3d5fa3cb","css/fonts/KaTeX_SansSerif-Regular.woff2":"e45d5f4f","css/fonts/KaTeX_Script-Regular.woff2":"63b80959","css/fonts/KaTeX_Size1-Regular.woff2":"57fa5999","css/fonts/KaTeX_Size2-Regular.woff2":"ee187136","css/fonts/KaTeX_Size3-Regular.woff2":"19a7caad","css/fonts/KaTeX_Size4-Regular.woff2":"9bed17fb","css/fonts/KaTeX_Typewriter-Regular.woff2":"7a08883f","css/iconset.css":"d1e688f7","css/katex.min.css":"bcc7f601","css/mode-switch.css":"66c46e33","css/ui-icons.css":"f2d1f7a7","css/ui-refresh.css":"3a7b29a8"};
+window.__VERSIONS={"courses/agentm-arch.html":"5a0d0153","courses/agentm-arch.js":"3688b29a","courses/agentm-arch2.html":"5f5c54d1","courses/agentm-arch2.js":"418c1c8e","courses/agentm-core.html":"3351683e","courses/agentm-core.js":"a9071990","courses/agentm-ctx.html":"cc54e826","courses/agentm-ctx.js":"c7d281c5","courses/agentm-intro.html":"2e75e4e8","courses/agentm-intro.js":"233337c7","courses/agentm-llm.html":"fae8f69d","courses/agentm-llm.js":"4c5e279c","courses/agentm-mm.html":"941af532","courses/agentm-mm.js":"654e63e1","courses/agentm-prompt.html":"76f39dc4","courses/agentm-prompt.js":"d939c5d8","courses/agentm-rag.html":"3d60b60a","courses/agentm-rag.js":"bbbe7088","courses/agentm-reason.html":"7aa4bf71","courses/agentm-reason.js":"901d608d","courses/agentm-term.html":"1b27eb5a","courses/agentm-term.js":"13347e19","courses/agentm-token.html":"4311dc6c","courses/agentm-token.js":"a0edf079","courses/agentm-vector.html":"85dc0dcf","courses/agentm-vector.js":"8e319cd1","courses/agentm-work.html":"6d6359dd","courses/agentm-work.js":"0b949eb7","courses/ai2.html":"c544648a","courses/ai2.js":"b1e6ab2f","courses/ai3.html":"bab8c645","courses/ai3.js":"2aa40da8","courses/ai5.html":"503106f2","courses/ai5.js":"0b265d8c","courses/chassis.html":"5c32b947","courses/chassis.js":"f8cc9586","courses/efi.html":"1993c02f","courses/efi.js":"31199c4c","courses/engine.html":"d3fa3d9c","courses/engine.js":"c1e47b20","courses/lube.html":"90eab9f2","courses/lube.js":"a78ccdef","courses/piston.html":"d7b1db35","courses/piston.js":"501b7d97","courses/transmission.html":"a8638207","courses/transmission.js":"3e1b310c","css/agent.css":"b2e3e1fd","css/course-fold.css":"148e28da","css/fonts/KaTeX_AMS-Regular.woff2":"34494743","css/fonts/KaTeX_Caligraphic-Bold.woff2":"5bfa49ca","css/fonts/KaTeX_Caligraphic-Regular.woff2":"9f8077e0","css/fonts/KaTeX_Fraktur-Bold.woff2":"f98f8927","css/fonts/KaTeX_Fraktur-Regular.woff2":"a5764c6e","css/fonts/KaTeX_Main-Bold.woff2":"31050a1b","css/fonts/KaTeX_Main-BoldItalic.woff2":"a4a4905b","css/fonts/KaTeX_Main-Italic.woff2":"c9b2b5ff","css/fonts/KaTeX_Main-Regular.woff2":"c884086c","css/fonts/KaTeX_Math-BoldItalic.woff2":"8fcb9d2d","css/fonts/KaTeX_Math-Italic.woff2":"db4883d0","css/fonts/KaTeX_SansSerif-Bold.woff2":"886e6179","css/fonts/KaTeX_SansSerif-Italic.woff2":"3d5fa3cb","css/fonts/KaTeX_SansSerif-Regular.woff2":"e45d5f4f","css/fonts/KaTeX_Script-Regular.woff2":"63b80959","css/fonts/KaTeX_Size1-Regular.woff2":"57fa5999","css/fonts/KaTeX_Size2-Regular.woff2":"ee187136","css/fonts/KaTeX_Size3-Regular.woff2":"19a7caad","css/fonts/KaTeX_Size4-Regular.woff2":"9bed17fb","css/fonts/KaTeX_Typewriter-Regular.woff2":"7a08883f","css/iconset.css":"d1e688f7","css/katex.min.css":"bcc7f601","css/mode-switch.css":"66c46e33","css/ui-icons.css":"f2d1f7a7","css/ui-refresh.css":"3a7b29a8"};
 function fileVer(p){ const v=window.__VERSIONS[p]; return v?('?v='+v):''; }
 function loadCourse(c){
   if(c._ready)return Promise.resolve(c);
@@ -1129,10 +1130,29 @@ function courseIconKey(c){
   return COURSE_ICON[c.id] || (c.series==='agent'?'book':c.series==='ai'?'spark':'car');
 }
 const SERIES_META={
-  auto:{ icon:'🚗', ico:'car', name:'汽车专业英语', desc:'从发动机到变速器 · 爆炸图、3D 模型与双语动画', cls:'' },
-  ai:  { icon:'🤖', ico:'spark', name:'生成式AI教程', desc:'从认识 AI 到部署 DSH · 含真实截图与可交互演示', cls:'ai' },
-  agent:{ icon:'🕹️', ico:'network', name:'AI Agent 教程', desc:'14 章体系课 · 从概念、组件到架构与提示词工程', cls:'ai' }
+  auto:{ ico:'car', name:'汽车专业英语', desc:'从发动机到变速器 · 爆炸图、3D 模型与双语动画', cls:'' },
+  ai:  { ico:'spark', name:'生成式AI教程', desc:'从认识 AI 到部署 DSH · 含真实截图与可交互演示', cls:'ai' },
+  agent:{ ico:'network', name:'AI Agent 教程', desc:'14 章体系课 · 从概念、组件到架构与提示词工程', cls:'ai' }
 };
+/* 两个 AI 专辑支持折叠 / 展开；状态记忆在本机 */
+const FOLDABLE_SERIES={ai:1,agent:1};
+function applySeriesFold(sec,btn,name,collapsed){
+  sec.classList.toggle('is-collapsed',collapsed);
+  btn.setAttribute('aria-expanded',collapsed?'false':'true');
+  btn.setAttribute('aria-label',(collapsed?'展开':'收起')+'「'+name+'」的课程');
+  const lab=btn.querySelector('.series-toggle-label');
+  if(lab)lab.textContent=collapsed?'展开':'收起';
+}
+function initSeriesFold(sec,btn,key,name){
+  let collapsed=false;
+  try{ collapsed=localStorage.getItem('dse-fold-'+key)==='1'; }catch(e){}
+  applySeriesFold(sec,btn,name,collapsed);
+  btn.addEventListener('click',()=>{
+    const next=!sec.classList.contains('is-collapsed');
+    applySeriesFold(sec,btn,name,next);
+    try{ localStorage.setItem('dse-fold-'+key,next?'1':'0'); }catch(e){}
+  });
+}
 function courseCardEl(c,i,seriesKey,localIdx){
   const b=document.createElement('button');
   b.className='course-card';
@@ -1161,17 +1181,22 @@ function renderHome(){
       const ma=/^ai(\d+)$/.exec(a.c.id||''), mb=/^ai(\d+)$/.exec(b.c.id||'');
       return (ma?+ma[1]:99)-(mb?+mb[1]:99);
     });
-    const meta=SERIES_META[grp.key]||{icon:'📚',ico:'book',name:grp.key,desc:'',cls:''};
+    const meta=SERIES_META[grp.key]||{ico:'book',name:grp.key,desc:'',cls:''};
+    const foldable=!!FOLDABLE_SERIES[grp.key];
+    const gridId='series-'+grp.key+'-grid';
     const sec=document.createElement('div');
-    sec.className='series-sec'+(meta.cls?' '+meta.cls:'');
+    sec.className='series-sec'+(meta.cls?' '+meta.cls:'')+(foldable?' foldable':'');
     sec.innerHTML='<div class="series-head"><span class="si ico-'+(meta.ico||'book')+'"></span>'
       +'<div><div class="st">'+meta.name+'</div>'+(meta.desc?'<div class="sd">'+meta.desc+'</div>':'')+'</div>'
+      +(foldable?'<button type="button" class="series-toggle" aria-expanded="true" aria-controls="'+gridId+'"><span class="series-toggle-label">收起</span><span class="series-toggle-ico"></span></button>':'')
       +'<span class="sc">共 '+grp.items.length+' 课</span></div>';
     const grid=document.createElement('div');
     grid.className='course-grid';
+    grid.id=gridId;
     grp.items.forEach((it,k)=>{ grid.appendChild(courseCardEl(it.c,it.i,grp.key,k+1)); });
     sec.appendChild(grid);
     g.appendChild(sec);
+    if(foldable) initSeriesFold(sec,sec.querySelector('.series-toggle'),grp.key,meta.name);
   });
   const n=$('#homeCourseNum'); if(n)n.textContent=COURSES.length;
   const sn=$('#homeSeriesNum'); if(sn)sn.textContent=order.length;
