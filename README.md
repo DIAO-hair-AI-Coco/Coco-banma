@@ -13,13 +13,19 @@
 | 🤖 生成式AI教程 | 3 | 正确认识AI / 基本术语 / DSH 部署（含真实截图） |
 | 🕹️ AI Agent 教程 | 14 | 转载自菜鸟教程 runoob.com |
 
+## 汽车课程版式切换
+
+6 门汽车专业英语课程默认使用 **English First 编排版**（保留 1100px 居中与两侧留白）：章节与卡片以英文为主、中文变小变淡；课文阅读为英文主栏 + 中文译文边栏；单词表突出英文词条；闯关题把英文题干放在前面。
+
+进入任一汽车课程后，页面左下角会出现 **「课程版式：English First / 原版」** 开关；手机端收成紧凑双按钮。点 **原版** 即恢复原有排版，点 **English First** 再切回；选择保存在 `localStorage['dse-car-en-mode']`，刷新后仍记住。开关只在汽车课程显示，经典版 `index.html` 与手册版 `modern.html` 共用同一偏好。首页、游戏页与 AI 课程不受影响。
+
 ## 目录结构
 
 ```
 index.html        框架（含全部 CSS/JS 与课程元数据，单文件）
 courses/*.html    各课程的页面 HTML（懒加载）
 courses/*.js      各课程的交互逻辑（懒加载，末尾调 __COURSE_REGISTER 注册）
-css/              样式（agent.css、katex.min.css + 字体）
+css/              样式（agent.css、katex.min.css、car-english.css + 字体）；car-english.js 为英语优先版式与切换脚本
 img/              图片（已全转 WebP）
 audio/            单词发音（MP3）
 sw.js             Service Worker（网络优先 + 离线回退）
@@ -60,6 +66,8 @@ node _tools/deploy.mjs "deploy: 站点更新"
 ```bash
 python server.py   # 端口 8080
 ```
+
+`preview/` 保留上线前的本地预览版本，不随站点部署；正式版功能已合并到根目录页面与 `css/car-english.*`。
 
 ## 测试
 
