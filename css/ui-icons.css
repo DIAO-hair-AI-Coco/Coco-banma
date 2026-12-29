@@ -1,0 +1,67 @@
+/* ============================================================
+   Coco-banma · UI icon masks
+   Auto-generated from the site icon set. SVG masks inherit
+   currentColor, so icons follow light / dark themes.
+   ============================================================ */
+:root{
+  --ico-car:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3.5%2014.2%205%209.5a2%202%200%200%201%201.9-1.4h6.2a2%202%200%200%201%201.7%201l1.7%203.1%22%2F%3E%3Cpath%20d%3D%22M3.5%2014.2h17v3.1h-2.3M5.7%2017.3H3.5%22%2F%3E%3Ccircle%20cx%3D%227.4%22%20cy%3D%2217.5%22%20r%3D%221.8%22%2F%3E%3Ccircle%20cx%3D%2216.7%22%20cy%3D%2217.5%22%20r%3D%221.8%22%2F%3E%3Cpath%20d%3D%22M11.3%208.1v3.7H4.1%22%2F%3E%3C%2Fsvg%3E");
+  --ico-piston:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%227%22%20y%3D%223%22%20width%3D%2210%22%20height%3D%228%22%20rx%3D%221%22%2F%3E%3Cpath%20d%3D%22M7%206h10M12%2011v6%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2218%22%20r%3D%222.8%22%2F%3E%3Cpath%20d%3D%22M14.2%2020%2018%2021%22%2F%3E%3C%2Fsvg%3E");
+  --ico-gear:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%227%22%2F%3E%3Cpath%20d%3D%22M12%202.8v2.2M12%2019v2.2M2.8%2012H5M19%2012h2.2M5.5%205.5l1.6%201.6M16.9%2016.9l1.6%201.6M18.5%205.5l-1.6%201.6M7.1%2016.9l-1.6%201.6%22%2F%3E%3C%2Fsvg%3E");
+  --ico-fuel:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2021V5a2%202%200%200%201%202-2h6a2%202%200%200%201%202%202v16M3%2021h14%22%2F%3E%3Cpath%20d%3D%22M15%208h2a2%202%200%200%201%202%202v6.5a1.5%201.5%200%200%200%203%200V11l-3-3%22%2F%3E%3Cpath%20d%3D%22M8%207h4%22%2F%3E%3C%2Fsvg%3E");
+  --ico-droplet:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203s6%206.3%206%2010.8A6%206%200%200%201%206%2013.8C6%209.3%2012%203%2012%203z%22%2F%3E%3Cpath%20d%3D%22M9.2%2015.3a2.8%202.8%200%200%200%202.8%202.7%22%2F%3E%3C%2Fsvg%3E");
+  --ico-link:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%228.2%22%20cy%3D%2212%22%20r%3D%224.4%22%2F%3E%3Ccircle%20cx%3D%2215.8%22%20cy%3D%2212%22%20r%3D%224.4%22%2F%3E%3C%2Fsvg%3E");
+  --ico-spark:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M13%202.5%205%2013.5h6l-1%208%208.5-11h-6.2z%22%2F%3E%3C%2Fsvg%3E");
+  --ico-book:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4.5%205.5A2.5%202.5%200%200%201%207%203h12.5v15H7a2.5%202.5%200%200%200-2.5%202.5z%22%2F%3E%3Cpath%20d%3D%22M4.5%2020.5A2.5%202.5%200%200%201%207%2018h12.5v3H7%22%2F%3E%3C%2Fsvg%3E");
+  --ico-terminal:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%224.5%22%20width%3D%2218%22%20height%3D%2215%22%20rx%3D%221.8%22%2F%3E%3Cpath%20d%3D%22m7%209%203%203-3%203M12.5%2015H17%22%2F%3E%3C%2Fsvg%3E");
+  --ico-network:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%225%22%20r%3D%222.2%22%2F%3E%3Ccircle%20cx%3D%225%22%20cy%3D%2218%22%20r%3D%222.2%22%2F%3E%3Ccircle%20cx%3D%2219%22%20cy%3D%2218%22%20r%3D%222.2%22%2F%3E%3Cpath%20d%3D%22M10.8%207%206.7%2015.9M13.2%207l4.1%208.9M7.2%2018h9.6%22%2F%3E%3C%2Fsvg%3E");
+  --ico-layers:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m12%203%209%205-9%205-9-5%209-5z%22%2F%3E%3Cpath%20d%3D%22m3%2012.5%209%205%209-5%22%2F%3E%3Cpath%20d%3D%22m3%2017%209%205%209-5%22%2F%3E%3C%2Fsvg%3E");
+  --ico-loop:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2011a8%208%200%200%200-14.5-4M4%205v4h4%22%2F%3E%3Cpath%20d%3D%22M4%2013a8%208%200%200%200%2014.5%204M20%2019v-4h-4%22%2F%3E%3C%2Fsvg%3E");
+  --ico-chip:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%226.5%22%20y%3D%226.5%22%20width%3D%2211%22%20height%3D%2211%22%20rx%3D%221.5%22%2F%3E%3Crect%20x%3D%229.5%22%20y%3D%229.5%22%20width%3D%225%22%20height%3D%225%22%2F%3E%3Cpath%20d%3D%22M9%203v3.5M15%203v3.5M9%2017.5V21M15%2017.5V21M3%209h3.5M3%2015h3.5M17.5%209H21M17.5%2015H21%22%2F%3E%3C%2Fsvg%3E");
+  --ico-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%224.5%22%20width%3D%2218%22%20height%3D%2215%22%20rx%3D%221.5%22%2F%3E%3Ccircle%20cx%3D%228.5%22%20cy%3D%229.5%22%20r%3D%221.4%22%2F%3E%3Cpath%20d%3D%22m4.5%2017%204.8-4.8%203.2%203.2%202.3-2.3%204.7%204.7%22%2F%3E%3C%2Fsvg%3E");
+  --ico-pen:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m4%2020%204.2-1%2010.3-10.3a2.1%202.1%200%200%200-3-3L5.2%2016%204%2020z%22%2F%3E%3Cpath%20d%3D%22m14.2%207.2%202.8%202.8%22%2F%3E%3C%2Fsvg%3E");
+  --ico-ticket:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%207.5V5h16v2.5a2%202%200%200%200%200%204V19H4v-7.5a2%202%200%200%200%200-4z%22%2F%3E%3Cpath%20d%3D%22M14%205v3M14%2011v3M14%2016v3%22%2F%3E%3C%2Fsvg%3E");
+  --ico-route:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%225.5%22%20cy%3D%2218.5%22%20r%3D%222.2%22%2F%3E%3Ccircle%20cx%3D%2218.5%22%20cy%3D%225.5%22%20r%3D%222.2%22%2F%3E%3Cpath%20d%3D%22M7.8%2018.5h3.7a3%203%200%200%200%203-3v-5a3%203%200%200%201%203-3h.8%22%2F%3E%3C%2Fsvg%3E");
+  --ico-grid:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%226%22%20height%3D%226%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%224%22%20width%3D%226%22%20height%3D%226%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%2214%22%20width%3D%226%22%20height%3D%226%22%2F%3E%3Cpath%20d%3D%22M14%2017h6M17%2014v6%22%2F%3E%3C%2Fsvg%3E");
+  --ico-database:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cellipse%20cx%3D%2212%22%20cy%3D%225.5%22%20rx%3D%227%22%20ry%3D%222.8%22%2F%3E%3Cpath%20d%3D%22M5%205.5v6c0%201.5%203.1%202.8%207%202.8s7-1.3%207-2.8v-6%22%2F%3E%3Cpath%20d%3D%22M5%2011.5v6c0%201.5%203.1%202.8%207%202.8s7-1.3%207-2.8v-6%22%2F%3E%3C%2Fsvg%3E");
+  --ico-window:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%224.5%22%20width%3D%2218%22%20height%3D%2215%22%20rx%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M3%209h18M6%206.8h.01M8.2%206.8h.01%22%2F%3E%3C%2Fsvg%3E");
+  --ico-arrow:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2012h14M13%206l6%206-6%206%22%2F%3E%3C%2Fsvg%3E");
+  --ico-moon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20.5%2014.6A8.6%208.6%200%200%201%209.4%203.5a8.6%208.6%200%201%200%2011.1%2011.1z%22%2F%3E%3C%2Fsvg%3E");
+  --ico-sun:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%224%22%2F%3E%3Cpath%20d%3D%22M12%202.5v2.2M12%2019.3v2.2M2.5%2012h2.2M19.3%2012h2.2M5.3%205.3l1.6%201.6M17.1%2017.1l1.6%201.6M18.7%205.3l-1.6%201.6M6.9%2017.1l-1.6%201.6%22%2F%3E%3C%2Fsvg%3E");
+  --ico-game:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M7.5%208h9a4%204%200%200%201%204%204l.5%203.5a2.2%202.2%200%200%201-4%201.4L15.5%2015h-7L7%2016.9a2.2%202.2%200%200%201-4-1.4L3.5%2012a4%204%200%200%201%204-4z%22%2F%3E%3Cpath%20d%3D%22M8%2010v4M6%2012h4%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2211%22%20r%3D%22.7%22%2F%3E%3Ccircle%20cx%3D%2217.2%22%20cy%3D%2213%22%20r%3D%22.7%22%2F%3E%3C%2Fsvg%3E");
+}
+.ico-car{--mask:var(--ico-car)}
+.ico-piston{--mask:var(--ico-piston)}
+.ico-gear{--mask:var(--ico-gear)}
+.ico-fuel{--mask:var(--ico-fuel)}
+.ico-droplet{--mask:var(--ico-droplet)}
+.ico-link{--mask:var(--ico-link)}
+.ico-spark{--mask:var(--ico-spark)}
+.ico-book{--mask:var(--ico-book)}
+.ico-terminal{--mask:var(--ico-terminal)}
+.ico-network{--mask:var(--ico-network)}
+.ico-layers{--mask:var(--ico-layers)}
+.ico-loop{--mask:var(--ico-loop)}
+.ico-chip{--mask:var(--ico-chip)}
+.ico-image{--mask:var(--ico-image)}
+.ico-pen{--mask:var(--ico-pen)}
+.ico-ticket{--mask:var(--ico-ticket)}
+.ico-route{--mask:var(--ico-route)}
+.ico-grid{--mask:var(--ico-grid)}
+.ico-database{--mask:var(--ico-database)}
+.ico-window{--mask:var(--ico-window)}
+.ico-arrow{--mask:var(--ico-arrow)}
+.ico-moon{--mask:var(--ico-moon)}
+.ico-sun{--mask:var(--ico-sun)}
+.ico-game{--mask:var(--ico-game)}
+
+.course-card .ci[class*="ico-"]::before,
+.series-head .si[class*="ico-"]::before{
+  content:"";display:block;width:22px;height:22px;background:currentColor;
+  -webkit-mask:var(--mask) center/contain no-repeat;mask:var(--mask) center/contain no-repeat;
+}
+.course-card .cb::after{
+  content:"";flex:0 0 auto;width:15px;height:15px;background:currentColor;
+  -webkit-mask:var(--ico-arrow) center/contain no-repeat;mask:var(--ico-arrow) center/contain no-repeat;
+  transition:transform .18s ease;
+}
+.course-card:hover .cb::after{transform:translateX(3px)}
