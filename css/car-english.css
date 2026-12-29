@@ -1,0 +1,798 @@
+/* ============================================================
+   汽车专业英语 6 门课程 · English First 编排版（正式站）
+   - 仅当 html[data-car-en="first"] 时生效；切回「原版」即撤下
+   - 仍保持原来的 1100px 居中画布与两侧留白
+   - 英文：章节标题、卡片标题、原文、词条、题干为主
+   - 中文：标题说明、译文、学习提示退到辅助层
+   - 只作用于 6 门汽车课程轨道；首页、AI 课程和游戏页不受影响
+   ============================================================ */
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans){
+  --pv-en-serif:Georgia,"Iowan Old Style","Palatino Linotype","Times New Roman",serif;
+  --pv-en-sans:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --pv-zh-serif:"Source Han Serif SC Heavy","Source Han Serif SC","Noto Serif SC","Songti SC","STZhongsong","SimSun",serif;
+  --pv-mono:"Cascadia Mono",Consolas,"SFMono-Regular","Courier New",monospace;
+  --pv-paper:rgba(255,255,255,.95);
+  --pv-paper-2:#f5f8fd;
+  --pv-rule:rgba(23,43,86,.10);
+  --pv-rule-strong:rgba(23,43,86,.19);
+  --pv-zh:#5e6f87;
+  --pv-zh-soft:#7889a0;
+  --pv-zh-rule:#c6d3e4;
+  --pv-tint:rgba(23,43,86,.035);
+}
+html[data-theme="dark"][data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans){
+  --pv-paper:rgba(18,28,49,.88);
+  --pv-paper-2:#101a2c;
+  --pv-rule:rgba(148,163,184,.18);
+  --pv-rule-strong:rgba(148,163,184,.34);
+  --pv-zh:#98a9c3;
+  --pv-zh-soft:#8194b0;
+  --pv-zh-rule:rgba(148,163,184,.32);
+  --pv-tint:rgba(148,163,184,.08);
+}
+
+/* ============================================================
+   01 章节题头：英文大标题 + 中文小题 + 操作提示
+   ============================================================ */
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .sec-head{
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr);
+  align-items:start;
+  gap:0 18px;
+  margin:0 0 20px;
+  padding:6px 0 18px;
+  border-bottom:1px solid var(--pv-rule);
+  background:linear-gradient(var(--primary),var(--primary)) left bottom / 76px 3px no-repeat;
+}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .sec-num{
+  display:block;
+  width:auto;
+  height:auto;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:none;
+  -webkit-text-fill-color:currentColor;
+  color:var(--primary);
+  box-shadow:none;
+  font-family:var(--pv-en-serif);
+  font-size:clamp(56px,5vw,76px);
+  font-weight:700;
+  line-height:.76;
+  letter-spacing:-.065em;
+  text-align:left;
+}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .sec-num::after{
+  content:"EN";
+  display:block;
+  margin-top:9px;
+  font-family:var(--pv-mono);
+  font-size:9.5px;
+  font-weight:700;
+  line-height:1.4;
+  letter-spacing:.18em;
+  color:var(--pv-zh-soft);
+  opacity:.9;
+}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .sec-head h2{
+  min-width:0;
+  margin:0;
+  font-family:var(--pv-en-serif);
+  font-size:clamp(23px,2vw,30px);
+  font-weight:700;
+  line-height:1.22;
+  letter-spacing:.005em;
+  color:var(--ink);
+  text-wrap:balance;
+}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .sec-head h2 small{
+  display:block;
+  margin-top:8px;
+  font-family:var(--pv-en-sans);
+  font-size:11px;
+  font-weight:600;
+  line-height:1.6;
+  letter-spacing:.07em;
+  color:var(--pv-zh);
+  text-transform:uppercase;
+}
+/* 预览脚本给 h2 加上英文数据后：英文成为题头，中文标题降为副题 */
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .sec-head h2.pv-en-head{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:0;
+  font-family:var(--font);
+  font-size:12.5px;
+  font-weight:500;
+  line-height:1.65;
+  letter-spacing:.02em;
+  color:var(--pv-zh);
+  text-wrap:pretty;
+}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .sec-head h2.pv-en-head small{display:none}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .sec-head h2.pv-en-head::before{
+  content:attr(data-pv-en);
+  order:-1;
+  display:block;
+  max-width:100%;
+  font-family:var(--pv-en-serif);
+  font-size:clamp(22px,2vw,30px);
+  font-weight:700;
+  line-height:1.22;
+  letter-spacing:.005em;
+  color:var(--ink);
+  overflow-wrap:break-word;
+}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .sec-head h2.pv-en-head .pv-zh-title{
+  display:block;
+  margin-top:9px;
+  font-family:var(--font);
+  font-size:12.5px;
+  font-weight:500;
+  line-height:1.65;
+  letter-spacing:.035em;
+  color:var(--pv-zh);
+}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .sec-head h2.pv-en-head[data-pv-hint]:not([data-pv-hint=""])::after{
+  content:attr(data-pv-hint);
+  order:2;
+  display:block;
+  margin-top:5px;
+  font-family:var(--font);
+  font-size:11.5px;
+  font-weight:500;
+  line-height:1.65;
+  letter-spacing:.01em;
+  color:var(--pv-zh-soft);
+}
+/* 手机端单词表提示：只在窄屏出现 */
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans)
+  :is(#sec-vocab,#sec2-vocab,#sec3-vocab,#sec4-vocab,#sec5-vocab,#sec6-vocab) .sec-head::after{
+  content:"← 左右滑动表格，查看全部内容 →";
+  display:none;
+  grid-column:1/-1;
+  margin-top:8px;
+  font-family:var(--font);
+  font-size:11.5px;
+  font-weight:500;
+  line-height:1.65;
+  letter-spacing:.02em;
+  color:var(--pv-zh-soft);
+}
+@media(max-width:640px){
+  html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .sec-head{
+    gap:0 11px;
+    margin-bottom:16px;
+    padding:4px 0 14px;
+    background-size:56px 2px;
+  }
+  html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .sec-num{font-size:48px;line-height:.8}
+  html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .sec-num::after{margin-top:6px;font-size:8.5px}
+  html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .sec-head h2.pv-en-head::before{font-size:clamp(19px,5.2vw,23px);line-height:1.24}
+  html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .sec-head h2.pv-en-head .pv-zh-title{margin-top:7px;font-size:11.5px}
+  html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .sec-head h2.pv-en-head::after{font-size:10.5px}
+  html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans)
+    :is(#sec-vocab,#sec2-vocab,#sec3-vocab,#sec4-vocab,#sec5-vocab,#sec6-vocab) .sec-head::after{display:block}
+}
+
+/* ============================================================
+   02 卡片：英文标题领先，中文转为标签；正文降低对比
+   ============================================================ */
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .card{
+  padding:24px 26px;
+  border:1px solid var(--pv-rule);
+  border-radius:10px;
+  background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(252,253,255,.88));
+  box-shadow:0 1px 0 rgba(23,43,86,.02),0 12px 28px rgba(23,43,86,.045);
+}
+html[data-theme="dark"][data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .card{
+  background:var(--pv-paper);
+  box-shadow:0 12px 28px rgba(0,0,0,.22);
+}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .card h3{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:5px 11px;
+  margin:0 0 15px;
+  padding:0 0 11px;
+  border-bottom:1px solid var(--pv-rule);
+  font-family:var(--font);
+  font-size:12.5px;
+  font-weight:500;
+  line-height:1.6;
+  letter-spacing:.02em;
+  color:var(--pv-zh);
+  text-wrap:pretty;
+}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .card h3:not(.pv-has-en){
+  display:block;
+  font-family:var(--pv-zh-serif);
+  font-size:15.5px;
+  font-weight:700;
+  line-height:1.5;
+  letter-spacing:.01em;
+  color:var(--pv-zh);
+}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .card h3.pv-has-en > .en{
+  order:-1;
+  display:inline-flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:2px 9px;
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:none;
+  font-family:var(--pv-en-serif);
+  font-size:clamp(19px,1.55vw,21px);
+  font-weight:700;
+  line-height:1.35;
+  letter-spacing:.003em;
+  color:var(--ink);
+  white-space:normal;
+}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .card h3.pv-has-en > .en .pv-zh{
+  font-family:var(--font);
+  font-size:12px;
+  font-weight:500;
+  line-height:1.6;
+  letter-spacing:.02em;
+  color:var(--pv-zh-soft);
+}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .card p,
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .qa-card p,
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .card li{
+  font-size:13.8px;
+  line-height:1.86;
+  color:var(--pv-zh);
+}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .card b,
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .card strong{
+  color:var(--ink);
+  font-weight:600;
+}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .qa-card{
+  padding:22px 24px;
+  border:1px solid var(--pv-rule);
+  border-radius:10px;
+  background:var(--pv-paper);
+  box-shadow:none;
+}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .qa-card::before{display:none}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .qa-card h4{
+  margin-bottom:9px;
+  font-family:var(--pv-zh-serif);
+  font-size:16px;
+  font-weight:800;
+  line-height:1.5;
+  color:var(--ink);
+}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .keyline{gap:7px}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .keyline span{
+  padding:5px 9px;
+  border:1px solid var(--pv-rule);
+  border-radius:4px;
+  background:var(--pv-paper-2);
+  color:var(--pv-zh);
+  font-size:11.5px;
+  line-height:1.65;
+}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .tip{
+  gap:8px;
+  align-items:flex-start;
+  margin-top:14px;
+  padding:12px 14px;
+  border:1px solid var(--pv-rule);
+  border-left:2px solid var(--accent);
+  border-radius:6px;
+  background:var(--pv-paper-2);
+  color:var(--pv-zh);
+  font-size:12.4px;
+  line-height:1.78;
+}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .tip b{color:var(--ink);font-weight:700}
+@media(max-width:640px){
+  html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .card{padding:18px;border-radius:9px}
+  html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .card h3{gap:4px 8px;margin-bottom:12px;padding-bottom:9px;font-size:11.5px}
+  html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .card h3.pv-has-en > .en{font-size:18.5px}
+  html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .card h3.pv-has-en > .en .pv-zh{font-size:11px}
+  html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .card p,
+  html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .qa-card p,
+  html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .card li{font-size:13.2px;line-height:1.83}
+  html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .qa-card{padding:18px;border-radius:9px}
+  html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .tip{font-size:12px}
+}
+
+/* ============================================================
+   03 课文阅读：英文为主栏，中文译文作为边栏式辅助
+   ============================================================ */
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .reading{
+  border-left:3px solid var(--primary);
+  background:linear-gradient(180deg,#fff 0%,#fbfcff 100%);
+}
+html[data-theme="dark"][data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .reading{
+  background:linear-gradient(180deg,#121c31,#101a2d);
+}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .reading,
+html[data-car-en="first"] #track-trans #sec6-text .card{
+  display:grid;
+  grid-template-columns:minmax(0,1.68fr) minmax(0,.82fr);
+  column-gap:32px;
+  align-items:start;
+}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .reading > *,
+html[data-car-en="first"] #track-trans #sec6-text .card > *{grid-column:1/-1}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .reading > .en-text,
+html[data-car-en="first"] #track-trans #sec6-text .card > .en-p{
+  grid-column:1;
+  margin-top:0;
+  font-family:var(--pv-en-serif);
+  font-size:clamp(17px,1.35vw,18.5px);
+  font-weight:400;
+  line-height:1.92;
+  letter-spacing:.002em;
+  color:var(--ink);
+  text-wrap:pretty;
+}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .reading > p + .en-text{margin-top:10px}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .reading > .zh-text,
+html[data-car-en="first"] #track-trans #sec6-text .card > .zh-p{
+  grid-column:2;
+  margin-top:0;
+  padding:1px 0 1px 15px;
+  border:0;
+  border-left:2px solid var(--pv-zh-rule);
+  border-radius:0;
+  background:transparent;
+  color:var(--pv-zh);
+  font-family:var(--font);
+  font-size:12.8px;
+  font-weight:400;
+  line-height:1.86;
+  letter-spacing:.01em;
+}
+/* 英文 / 中文的小标签 */
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .reading > .en-text::before,
+html[data-car-en="first"] #track-trans #sec6-text .card > .en-p:first-of-type::before{
+  content:"EN  /  ORIGINAL TEXT";
+  display:block;
+  margin-bottom:8px;
+  font-family:var(--pv-mono);
+  font-size:9.5px;
+  font-weight:700;
+  line-height:1.4;
+  letter-spacing:.14em;
+  color:var(--primary-d);
+}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .reading > .zh-text::before,
+html[data-car-en="first"] #track-trans #sec6-text .card > .zh-p:nth-of-type(2)::before{
+  content:"中文译文 / TRANSLATION";
+  display:block;
+  margin-bottom:8px;
+  font-family:var(--pv-mono);
+  font-size:9px;
+  font-weight:600;
+  line-height:1.5;
+  letter-spacing:.08em;
+  color:var(--pv-zh-soft);
+}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .reading .zh-text b,
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .reading > .en-text + .zh-text b,
+html[data-car-en="first"] #track-trans #sec6-text .zh-p b{color:inherit;font-weight:600}
+html[data-car-en="first"] #track-trans #sec6-text .card > .en-p{margin-top:0}
+html[data-car-en="first"] #track-trans #sec6-text .card > .en-p:not(:first-of-type){margin-top:14px}
+html[data-car-en="first"] #track-trans #sec6-text .card > .zh-p{margin-top:0}
+html[data-car-en="first"] #track-trans #sec6-text .card > .zh-p:not(:first-of-type){margin-top:14px}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .reading > .zh-text{margin-top:0}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .reading .hl{
+  padding:0 2px;
+  border-radius:2px;
+  background:linear-gradient(180deg,transparent 64%,rgba(245,158,11,.30) 64%);
+  color:inherit;
+  font-weight:700;
+}
+html[data-theme="dark"][data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .reading .hl{
+  background:linear-gradient(180deg,transparent 64%,rgba(245,158,11,.26) 64%);
+  color:inherit;
+}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .reading .tgl-btn{
+  padding:4px 10px;
+  border:1px solid var(--pv-rule);
+  border-radius:4px;
+  background:transparent;
+  color:var(--pv-zh);
+  font-size:11.5px;
+  font-weight:600;
+}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .reading .tgl-btn:hover{background:var(--pv-paper-2);color:var(--ink)}
+@media(max-width:900px){
+  html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .reading,
+  html[data-car-en="first"] #track-trans #sec6-text .card{grid-template-columns:minmax(0,1fr);row-gap:0}
+  html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .reading > .en-text,
+  html[data-car-en="first"] #track-trans #sec6-text .card > .en-p,
+  html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .reading > .zh-text,
+  html[data-car-en="first"] #track-trans #sec6-text .card > .zh-p{grid-column:1;min-width:0}
+  html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .reading > .zh-text{margin-top:12px}
+  html[data-car-en="first"] #track-trans #sec6-text .card > .zh-p{margin-top:10px}
+  html[data-car-en="first"] #track-trans #sec6-text .card > .en-p:not(:first-of-type){margin-top:16px}
+  html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .reading > .en-text{font-size:17.5px}
+}
+@media(max-width:640px){
+  html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .card.reading{padding:20px 18px 22px}
+  html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .reading > .en-text,
+  html[data-car-en="first"] #track-trans #sec6-text .card > .en-p{font-size:17px;line-height:1.88}
+  html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .reading > .zh-text,
+  html[data-car-en="first"] #track-trans #sec6-text .card > .zh-p{font-size:12.4px;line-height:1.84}
+}
+
+/* ============================================================
+   04 单词短语：英文词条为主，中文释义为辅；右侧学习提示
+   ============================================================ */
+html[data-car-en="first"] #track-engine #sec-vocab .vocab-layout{grid-template-columns:minmax(0,1fr)}
+html[data-car-en="first"] #track-engine #sec-vocab .vocab-main{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 280px;
+  gap:18px 28px;
+  align-items:start;
+}
+html[data-car-en="first"] #track-engine #sec-vocab .vocab-main > .center{grid-column:1;text-align:left}
+html[data-car-en="first"] #track-engine #sec-vocab .vocab-main > #vocabMode{grid-column:1;min-width:0}
+html[data-car-en="first"] #track-engine #sec-vocab .vocab-main > .tip{
+  grid-column:2;
+  grid-row:1 / span 2;
+  margin-top:0;
+  position:sticky;
+  top:82px;
+}
+html[data-car-en="first"] :is(#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) :is(#sec2-vocab,#sec3-vocab,#sec4-vocab,#sec5-vocab,#sec6-vocab) .page-inner{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 280px;
+  column-gap:28px;
+  align-items:start;
+}
+html[data-car-en="first"] :is(#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) :is(#sec2-vocab,#sec3-vocab,#sec4-vocab,#sec5-vocab,#sec6-vocab) .sec-head{grid-column:1/-1}
+html[data-car-en="first"] :is(#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) :is(#sec2-vocab,#sec3-vocab,#sec4-vocab,#sec5-vocab,#sec6-vocab) .page-inner > div:not(.sec-head):not(.tip){
+  grid-column:1;
+  min-width:0;
+}
+html[data-car-en="first"] :is(#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) :is(#sec2-vocab,#sec3-vocab,#sec4-vocab,#sec5-vocab,#sec6-vocab) .page-inner > .tip{
+  grid-column:2;
+  align-self:start;
+  margin-top:0;
+  position:sticky;
+  top:82px;
+}
+/* 各类词汇表：统一为新版录 */
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .vocab-table{
+  background:transparent;
+  font-size:13.4px;
+  line-height:1.65;
+  border-radius:8px;
+  overflow:hidden;
+}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .vocab-table th{
+  padding:11px 13px;
+  border-bottom:1px solid var(--pv-rule-strong);
+  background:var(--pv-tint);
+  color:var(--pv-zh);
+  font-family:var(--pv-mono);
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:.045em;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .vocab-table td{
+  padding:12px 13px;
+  border-bottom:1px solid var(--pv-rule);
+  color:var(--pv-zh);
+  vertical-align:middle;
+}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .vocab-table tr:last-child td{border-bottom:0}
+/* 词汇页中，英文与音标为主，中文释义和词性变淡变小 */
+html[data-car-en="first"] :is(#sec-vocab,#sec2-vocab,#sec3-vocab,#sec4-vocab,#sec5-vocab,#sec6-vocab) .vocab-table th:nth-child(2){color:var(--primary-d)}
+html[data-car-en="first"] :is(#sec-vocab,#sec2-vocab,#sec3-vocab,#sec4-vocab,#sec5-vocab,#sec6-vocab) .vocab-table td.en,
+html[data-car-en="first"] :is(#sec-vocab,#sec2-vocab,#sec3-vocab,#sec4-vocab,#sec5-vocab,#sec6-vocab) .vocab-table td:nth-child(2){
+  font-family:var(--pv-en-serif);
+  font-size:17px;
+  font-weight:700;
+  line-height:1.4;
+  letter-spacing:.002em;
+  color:var(--ink);
+}
+html[data-car-en="first"] :is(#sec-vocab,#sec2-vocab,#sec3-vocab,#sec4-vocab,#sec5-vocab,#sec6-vocab) .vocab-table td.ipa{
+  font-family:var(--pv-mono);
+  font-size:12px;
+  color:var(--pv-zh-soft);
+}
+html[data-car-en="first"] :is(#sec-vocab,#sec2-vocab,#sec3-vocab,#sec4-vocab,#sec5-vocab,#sec6-vocab) .vocab-table td.zh,
+html[data-car-en="first"] :is(#sec-vocab,#sec2-vocab,#sec3-vocab,#sec4-vocab,#sec5-vocab,#sec6-vocab) .vocab-table td:nth-child(5){
+  font-size:12.3px;
+  font-weight:500;
+  color:var(--pv-zh);
+}
+html[data-car-en="first"] :is(#sec-vocab,#sec2-vocab,#sec3-vocab,#sec4-vocab,#sec5-vocab,#sec6-vocab) .vocab-table td:nth-child(1),
+html[data-car-en="first"] :is(#sec-vocab,#sec2-vocab,#sec3-vocab,#sec4-vocab,#sec5-vocab,#sec6-vocab) .vocab-table td:nth-child(4){
+  font-family:var(--pv-mono);
+  font-size:11px;
+  color:var(--pv-zh-soft);
+}
+html[data-car-en="first"] :is(#sec-vocab,#sec2-vocab,#sec3-vocab,#sec4-vocab,#sec5-vocab,#sec6-vocab) .vocab-table tr:hover td.en{
+  color:var(--primary-d);
+}
+html[data-car-en="first"] #track-engine #sec-vocab #vocabMode h3{
+  margin:22px 0 8px !important;
+  font-family:var(--pv-mono) !important;
+  font-size:11px !important;
+  font-weight:700 !important;
+  letter-spacing:.05em !important;
+  color:var(--pv-zh-soft) !important;
+}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) #vocabMode .table-mode .card,
+html[data-car-en="first"] :is(#sec2-vocab,#sec3-vocab,#sec4-vocab,#sec5-vocab,#sec6-vocab) .page-inner > div:not(.sec-head):not(.tip) > .card{
+  border-color:var(--pv-rule);
+  border-radius:8px;
+  background:transparent;
+  box-shadow:none;
+}
+/* 闪卡：正面英文更大；背面中文降为辅助字号 */
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .flash-face.front .big{
+  font-family:var(--pv-en-serif);
+  font-size:40px;
+  font-weight:700;
+  letter-spacing:.005em;
+}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .flash-face.front .ipa{font-family:var(--pv-mono);font-size:13px}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .flash-face.back .zh{
+  color:var(--pv-zh);
+  font-family:var(--font);
+  font-size:24px;
+  font-weight:600;
+}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .flash-face.back .en{
+  color:var(--ink);
+  font-family:var(--pv-en-serif);
+  font-size:18px;
+  font-weight:700;
+}
+@media(max-width:900px){
+  html[data-car-en="first"] #track-engine #sec-vocab .vocab-main{grid-template-columns:minmax(0,1fr)}
+  html[data-car-en="first"] #track-engine #sec-vocab .vocab-main > .tip{grid-column:1;grid-row:auto;position:static;margin-top:12px}
+  html[data-car-en="first"] :is(#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) :is(#sec2-vocab,#sec3-vocab,#sec4-vocab,#sec5-vocab,#sec6-vocab) .page-inner{display:block}
+  html[data-car-en="first"] :is(#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) :is(#sec2-vocab,#sec3-vocab,#sec4-vocab,#sec5-vocab,#sec6-vocab) .page-inner > .tip{position:static;margin-top:12px}
+}
+@media(max-width:640px){
+  html[data-car-en="first"] :is(#sec-vocab,#sec2-vocab,#sec3-vocab,#sec4-vocab,#sec5-vocab,#sec6-vocab) .vocab-table{
+    min-width:660px;
+    white-space:nowrap;
+    word-break:normal;
+  }
+  html[data-car-en="first"] :is(#sec-vocab,#sec2-vocab,#sec3-vocab,#sec4-vocab,#sec5-vocab,#sec6-vocab) .vocab-table th,
+  html[data-car-en="first"] :is(#sec-vocab,#sec2-vocab,#sec3-vocab,#sec4-vocab,#sec5-vocab,#sec6-vocab) .vocab-table td{
+    white-space:nowrap;
+    word-break:normal;
+    padding:9px 10px;
+  }
+  html[data-car-en="first"] :is(#sec-vocab,#sec2-vocab,#sec3-vocab,#sec4-vocab,#sec5-vocab,#sec6-vocab) .vocab-table th{font-size:9.5px}
+  html[data-car-en="first"] :is(#sec-vocab,#sec2-vocab,#sec3-vocab,#sec4-vocab,#sec5-vocab,#sec6-vocab) .vocab-table td.en,
+  html[data-car-en="first"] :is(#sec-vocab,#sec2-vocab,#sec3-vocab,#sec4-vocab,#sec5-vocab,#sec6-vocab) .vocab-table td:nth-child(2){font-size:15.5px}
+  html[data-car-en="first"] :is(#sec-vocab,#sec2-vocab,#sec3-vocab,#sec4-vocab,#sec5-vocab,#sec6-vocab) .vocab-table td.zh,
+  html[data-car-en="first"] :is(#sec-vocab,#sec2-vocab,#sec3-vocab,#sec4-vocab,#sec5-vocab,#sec6-vocab) .vocab-table td:nth-child(5){font-size:11.6px}
+}
+
+/* ============================================================
+   05 拓展知识：英文步骤标题领先，中文解释退后
+   ============================================================ */
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .deep-steps li{
+  padding:17px 12px 17px 56px;
+  border-bottom:1px solid var(--pv-rule);
+  color:var(--pv-zh);
+  font-size:13.2px;
+  line-height:1.86;
+}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .deep-steps li::before{
+  top:17px;
+  left:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:32px;
+  height:32px;
+  border:1px solid var(--pv-rule-strong);
+  border-radius:4px;
+  background:transparent;
+  box-shadow:none;
+  color:var(--primary-d);
+  font-family:var(--pv-en-serif);
+  font-size:15px;
+  font-weight:700;
+  line-height:1;
+}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .deep-steps li > .en.pv-split,
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .deep-steps li > .en.pv-english{
+  display:inline-flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:3px 10px;
+  margin:0;
+  font-family:var(--pv-en-serif);
+  font-size:clamp(17px,1.35vw,19px);
+  font-weight:700;
+  line-height:1.45;
+  letter-spacing:.003em;
+  color:var(--ink);
+}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .deep-steps li > .en:not(.pv-split):not(.pv-english){
+  font-family:var(--pv-zh-serif);
+  font-size:14px;
+  font-weight:700;
+  color:var(--ink);
+}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .deep-steps li > .en .pv-zh{
+  font-family:var(--font);
+  font-size:12px;
+  font-weight:500;
+  line-height:1.6;
+  letter-spacing:.02em;
+  color:var(--pv-zh-soft);
+}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .deep-steps li .zhs{
+  display:block;
+  margin-top:5px;
+  color:var(--pv-zh);
+  font-size:13px;
+  line-height:1.86;
+}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .kv-list li{
+  border-bottom:1px solid var(--pv-rule);
+  color:var(--pv-zh);
+  font-size:13.2px;
+  line-height:1.84;
+}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .kv-list li b{color:var(--ink);font-weight:600}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .kv-list li .zhs{color:var(--pv-zh);font-size:12.6px}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .stage-note{color:var(--pv-zh);font-size:12.4px}
+@media(max-width:640px){
+  html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .deep-steps li{padding:14px 4px 14px 44px}
+  html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .deep-steps li::before{top:14px;width:28px;height:28px;font-size:13.5px}
+  html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .deep-steps li > .en.pv-split,
+  html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .deep-steps li > .en.pv-english{font-size:16.5px}
+  html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .deep-steps li .zhs{font-size:12.5px;line-height:1.83}
+}
+
+/* ============================================================
+   06 闯关练习：英文题干先行，选项更清晰，1100px 内双列
+   ============================================================ */
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .quiz-shell{max-width:none;margin:0}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .q-card{
+  padding:28px 30px;
+  border:1px solid var(--pv-rule);
+  border-left:3px solid var(--primary);
+  border-radius:10px;
+  background:var(--pv-paper);
+  box-shadow:0 12px 28px rgba(23,43,86,.045);
+}
+html[data-theme="dark"][data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .q-card{box-shadow:0 12px 28px rgba(0,0,0,.22)}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .q-type{
+  padding:4px 10px;
+  border-radius:4px;
+  font-family:var(--pv-mono);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.06em;
+}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .q-card .q-text{
+  margin-bottom:20px;
+  color:var(--pv-zh);
+  font-size:13.2px;
+  font-weight:500;
+  line-height:1.78;
+}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .q-card .q-text.pv-bilingual{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:7px;
+}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .q-card .q-text.pv-bilingual > br{display:none}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .q-card .q-text .en2{
+  order:-1;
+  font-family:var(--pv-en-serif);
+  font-size:clamp(20px,1.7vw,23px);
+  font-weight:700;
+  line-height:1.45;
+  letter-spacing:.003em;
+  color:var(--ink);
+}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .q-opt{
+  padding:13px 16px;
+  border:1px solid var(--pv-rule);
+  border-radius:6px;
+  background:var(--pv-paper);
+  color:var(--ink);
+  font-family:var(--pv-en-serif);
+  font-size:16.2px;
+  font-weight:600;
+}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .q-opt .k{font-family:var(--pv-mono);font-size:11px}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .q-nav{margin-top:20px}
+@media(min-width:1000px){
+  html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .q-opts{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+  }
+}
+@media(max-width:640px){
+  html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .q-card{padding:22px 18px}
+  html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .q-card .q-text .en2{font-size:19.5px}
+  html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .q-opt{font-size:15.2px;padding:12px 14px}
+}
+
+/* ============================================================
+   07 知识树 / 总结：节点标题更克制
+   ============================================================ */
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .tree-node > b{font-family:var(--pv-zh-serif);font-size:13.5px;line-height:1.55;color:var(--ink)}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .tree-node li{font-size:12.6px;line-height:1.75;color:var(--pv-zh)}
+html[data-car-en="first"] :is(#track-engine,#track-piston,#track-efi,#track-lube,#track-chassis,#track-trans) .tree-node .tz{font-size:11.4px;color:var(--pv-zh-soft)}
+
+
+/* ============================================================
+   汽车课程版式切换（English First / 原版）
+   - 只在 6 门汽车课程中由 car-english.js 显示，其他视图保持 hidden
+   - 两种课内模式下都保留，可随时切换并记住选择
+   ============================================================ */
+.car-en-switch{
+  position:fixed;
+  left:18px;
+  bottom:16px;
+  z-index:930;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  max-width:calc(100vw - 36px);
+  padding:6px 7px 6px 13px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:var(--card);
+  color:var(--muted);
+  box-shadow:0 10px 26px rgba(23,43,86,.14);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  font-family:var(--font);
+  font-size:11.5px;
+  line-height:1.4;
+}
+.car-en-switch[hidden]{display:none!important}
+.car-en-switch-label{font-weight:700;white-space:nowrap;letter-spacing:.03em}
+.car-en-switch-actions{display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--primary-l)}
+.car-en-switch-actions button{
+  padding:5px 11px;
+  border:0;
+  border-radius:999px;
+  background:transparent;
+  color:var(--primary-d);
+  font-family:inherit;
+  font-size:11px;
+  font-weight:700;
+  line-height:1.4;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:background-color .18s ease,color .18s ease,box-shadow .18s ease;
+}
+.car-en-switch-actions button:hover{color:var(--primary)}
+.car-en-switch-actions button.on{background:var(--primary);color:#fff;box-shadow:0 2px 6px rgba(37,99,235,.28)}
+.car-en-switch-actions button:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+@media(max-width:900px){
+  .car-en-switch{left:12px;bottom:112px;max-width:calc(100vw - 24px)}
+}
+@media(max-width:640px){
+  .car-en-switch{gap:0;padding:5px 6px}
+  .car-en-switch-label{display:none}
+  .car-en-switch-actions button{padding:6px 9px}
+}
+@media(prefers-reduced-motion:reduce){
+  .car-en-switch-actions button{transition:none}
+}
